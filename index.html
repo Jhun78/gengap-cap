@@ -32,7 +32,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .nav{background:var(--card);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:stretch;gap:8px 28px;flex-wrap:wrap}
-.logo{font-family:var(--display);font-weight:800;font-size:1.55rem;letter-spacing:-.04em;padding:14px 0;display:flex;align-items:center;gap:4px}
+.logo{border:0;background:transparent;font-family:var(--display);font-weight:800;font-size:1.55rem;letter-spacing:-.04em;padding:14px 0;display:flex;align-items:center;gap:4px}
+.logo:hover{color:var(--accent)}
 .logo svg{width:26px;height:26px;fill:var(--accent)}
 .tabs{display:flex;gap:4px;flex-wrap:wrap}
 .tab{background:none;border:0;border-bottom:4px solid transparent;padding:14px 12px 10px;font-weight:700;font-size:1.02rem;display:flex;align-items:center;gap:8px}
@@ -41,9 +42,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tab .n{font-size:.75rem;background:var(--soft);color:var(--accent);border-radius:99px;padding:1px 7px}
 </style>
 <header class="nav"><div class="wrap">
-  <div class="logo">GenGap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.2 6.2L20 4l-3.2 5.8L23 12l-6.2 2.2L20 20l-5.8-3.2L12 23l-2.2-6.2L4 20l3.2-5.8L1 12l6.2-2.2L4 4l5.8 3.2z"/></svg></div>
+  <button type="button" id="home" class="logo" aria-label="GenGap home" title="Home">GenGap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.2 6.2L20 4l-3.2 5.8L23 12l-6.2 2.2L20 20l-5.8-3.2L12 23l-2.2-6.2L4 20l3.2-5.8L1 12l6.2-2.2L4 4l5.8 3.2z"/></svg></button>
   <nav class="tabs" aria-label="Sections">
-    <button class="tab" data-view="dictionary">Dictionary</button>
+    <button class="tab" data-view="dictionary" title="Dictionary home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></svg>Dictionary</button>
     <button class="tab" data-view="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved <span class="n" id="savedCount">0</span></button>
     <button class="tab" data-view="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h14v10H8l-5 4zM10 18h6l5 3V9"/></svg>Chat lab</button>
     <button class="tab" data-view="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5v2a3 3 0 0 1-5.5 1.6L15 15H9l-1.5 1.6A3 3 0 0 1 2 15v-2a5 5 0 0 1 5-5zM7 11v3M5.5 12.5h3M16 11.5h.01M18 13.5h.01"/></svg>Quiz</button>
@@ -386,7 +387,17 @@ function render(){
   if(state.view==="decode")renderDecode();
   window.claude?.hot?.snapshot?.(()=>({...state,msg:$("msg").value}));
 }
+function goHome(){
+  resetFilters();
+  state.desc=false;
+  state.sel=wordOfDay().id;
+  state.view="dictionary";
+  render();
+  $("list").scrollTop=0;
+  window.scrollTo(0,0);
+}
 function go(view){
+  if(view==="dictionary")return goHome();
   if(view!==state.view)resetFilters();
   state.view=view;
   render();
@@ -811,6 +822,7 @@ function renderDecode(){
 }
 
 /* events */
+$("home").addEventListener("click",goHome);
 document.querySelector(".tabs").addEventListener("click",ev=>{const b=ev.target.closest("[data-view]");if(b)go(b.dataset.view)});
 $("q").addEventListener("input",ev=>{state.q=ev.target.value;renderList(true)});
 $("q").addEventListener("keydown",ev=>{if(ev.key==="Enter"){const r=visible();if(r.length)select(state.sel,true)}});
@@ -836,7 +848,7 @@ $("quiz").addEventListener("click",ev=>{const p=ev.target.closest("[data-pick]")
   else if(a&&a.dataset.act==="next"){quiz.i++;renderQuiz()}else if(a&&a.dataset.act==="again"){newQuiz();renderQuiz()}else if(o){select(o.dataset.id,true)}});
 $("msg").addEventListener("input",renderDecode);
 $("decode").addEventListener("click",ev=>{const s=ev.target.closest("[data-sample]"),o=ev.target.closest("[data-id]");if(s){$("msg").value=SAMPLES[+s.dataset.sample];renderDecode()}else if(o){select(o.dataset.id,true)}});
-addEventListener("hashchange",()=>route());
+addEventListener("hashchange",()=>location.hash?route():goHome());
 addEventListener("claude:export",ev=>ev.detail.setRows("#list",visible().map(e=>({Entry:e.c==="e"?e.h+" "+e.title:e.h,Type:KIND[e.c].badge,"In chat":e.n,[KIND[e.c].lit]:e.lit}))));
 function route(){const h=location.hash.slice(1);if(Object.hasOwn(byId,h)){select(h);return}else if(["saved","quiz","decode","lab"].includes(h))state.view=h;else if(!h)state.view="dictionary";render()}
 function start(s){if(s&&typeof s==="object"&&s.view){state={q:s.q||"",cat:s.cat||"all",desc:!!s.desc,view:s.view,sel:byId[s.sel]?s.sel:null};$("q").value=state.q;if(s.msg)$("msg").value=s.msg}
