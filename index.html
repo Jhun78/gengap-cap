@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generation Gap Dictionary</title>
+<meta name="claude:search" content="An online dictionary of slang, acronyms and emoji that shows what each one means in chat next to its literal or original meaning. Browse or search the list on the left and read the entry on the right, save entries, take a multiple-choice quiz, or paste a message to have its slang decoded. A purple and white two-pane reference app with chat-bubble examples. Also a Gen Z slang glossary or emoji meaning guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: two panes. Left is a browse list, right is the entry. One purple accent, a lavender banner per entry, a yellow category badge, heavy grotesque headings. */
+:root{color-scheme:light;--bg:#fff;--subtle:#f4f4f6;--card:#fff;--ink:#0d0d12;--muted:#5d5d6b;--line:#dcdce3;--accent:#5a1fe0;--accent-ink:#fff;--soft:#ece4ff;--banner:#cdbcff;--badge:#ffe84d;--badge-ink:#221b00;--good:#12824a;--bad:#c42b3d;
+--display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f0f15;--card:#191922;--ink:#f3f3f8;--muted:#a3a3b5;--line:#2e2e3d;--accent:#9b7bff;--accent-ink:#12081f;--soft:#2a2247;--banner:#3c2f7a;--badge:#ffe84d;--badge-ink:#221b00;--good:#4fd08e;--bad:#ff7a88}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f0f15;--card:#191922;--ink:#f3f3f8;--muted:#a3a3b5;--line:#2e2e3d;--accent:#9b7bff;--accent-ink:#12081f;--soft:#2a2247;--banner:#3c2f7a;--badge:#ffe84d;--badge-ink:#221b00;--good:#4fd08e;--bad:#ff7a88}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.pill{padding:7px 15px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:.95rem}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{background:var(--card);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:stretch;gap:8px 28px;flex-wrap:wrap}
+.logo{font-family:var(--display);font-weight:800;font-size:1.55rem;letter-spacing:-.04em;padding:14px 0;display:flex;align-items:center;gap:4px}
+.logo svg{width:26px;height:26px;fill:var(--accent)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{background:none;border:0;border-bottom:4px solid transparent;padding:14px 12px 10px;font-weight:700;font-size:1.02rem;display:flex;align-items:center;gap:8px}
+.tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab .n{font-size:.75rem;background:var(--soft);color:var(--accent);border-radius:99px;padding:1px 7px}
+</style>
+<header class="nav"><div class="wrap">
+  <div class="logo">GenGap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.2 6.2L20 4l-3.2 5.8L23 12l-6.2 2.2L20 20l-5.8-3.2L12 23l-2.2-6.2L4 20l3.2-5.8L1 12l6.2-2.2L4 4l5.8 3.2z"/></svg></div>
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab" data-view="dictionary">Dictionary</button>
+    <button class="tab" data-view="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved <span class="n" id="savedCount">0</span></button>
+    <button class="tab" data-view="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h14v10H8l-5 4zM10 18h6l5 3V9"/></svg>Chat lab</button>
+    <button class="tab" data-view="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5v2a3 3 0 0 1-5.5 1.6L15 15H9l-1.5 1.6A3 3 0 0 1 2 15v-2a5 5 0 0 1 5-5zM7 11v3M5.5 12.5h3M16 11.5h.01M18 13.5h.01"/></svg>Quiz</button>
+    <button class="tab" data-view="decode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Decode a message</button>
+  </nav>
+</div></header>
+
+<style>
+.searchbar{margin:22px auto 22px;position:relative}
+.searchbar input{width:100%;font:inherit;font-size:1.15rem;padding:16px 60px 16px 56px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+.searchbar svg{position:absolute;left:38px;top:50%;transform:translateY(-50%);width:24px;height:24px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round}
+.searchbar kbd{position:absolute;right:36px;top:50%;transform:translateY(-50%);font:600 .9rem var(--body);background:var(--subtle);border:1px solid var(--line);border-radius:7px;padding:3px 10px;color:var(--muted)}
+</style>
+<div class="wrap searchbar" id="searchbar">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+  <input id="q" type="search" placeholder="Search slang, acronyms, or emojis" aria-label="Search slang, acronyms, or emojis" autocomplete="off">
+  <kbd aria-hidden="true">/</kbd>
+</div>
+
+<style>
+.panes{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:22px;align-items:start;padding-bottom:40px}
+.browse{min-width:0;padding:22px 18px 8px;display:flex;flex-direction:column;max-height:calc(100vh - 40px);position:sticky;top:20px}
+.browse-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.browse-head h2{font-size:1.9rem}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.count{color:var(--muted);font-size:.85rem;margin:0 0 6px}
+.list{list-style:none;margin:0;padding:0;overflow-y:auto;min-height:120px;border-top:1px solid var(--line)}
+.list li+li{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:56px 1fr 20px;gap:14px;align-items:center;width:100%;padding:10px 8px;border:0;background:none;text-align:left;border-left:4px solid transparent;border-radius:0 10px 10px 0}
+.item:hover{background:var(--subtle)}
+.item[aria-current="true"]{background:var(--soft);border-left-color:var(--accent)}
+.tile{width:56px;height:52px;border-radius:10px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1;overflow:hidden}
+.tile.sm{font-size:.82rem;letter-spacing:-.02em}.tile.md{font-size:1.05rem}
+.item b{display:block;font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-.01em;overflow-wrap:anywhere}
+.item span.g{display:block;color:var(--muted);font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .txt{min-width:0}
+.item svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.none{padding:26px 10px;color:var(--muted);text-align:center}
+@media (max-width:860px){.panes{grid-template-columns:1fr}.browse{position:static;max-height:60vh}}
+</style>
+<main class="wrap">
+<div class="panes" id="panes">
+  <section class="card browse" aria-label="Browse entries">
+    <div class="browse-head"><h2 id="browseTitle">Browse</h2><button class="pill" id="sort" type="button">A–Z ↓</button></div>
+    <div class="filters" id="filters" role="group" aria-label="Category"></div>
+    <p class="count" id="count"></p>
+    <ul class="list" id="list"></ul>
+  </section>
+
+<style>
+.detail{padding:16px;min-width:0;container-type:inline-size;overflow-wrap:anywhere}
+.banner>div:first-child{min-width:0}
+@container (max-width:580px){
+  .detail .banner{grid-template-columns:minmax(0,1fr);padding:18px 68px 18px 18px;min-height:0}
+  .banner .art.letters{display:none}
+  .banner .art{font-size:3.5rem;padding:0}
+  .banner .badge{font-size:.72rem}
+  .banner .titleline h1{font-size:clamp(1.6rem,8cqw,2.6rem)}
+}
+.banner{background:var(--banner);border-radius:14px;padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;position:relative;min-height:170px;overflow:hidden}
+.badge{display:inline-block;background:var(--badge);color:var(--badge-ink);font-weight:800;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;padding:4px 12px;border-radius:8px}
+.banner h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.02;margin-top:12px;overflow-wrap:anywhere;color:#0d0d12}
+:root[data-theme="dark"] .banner h1{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .banner h1{color:#fff}}
+.titleline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.round{width:42px;height:42px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center;flex:none}
+.round svg,.save svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art{font-size:clamp(4.5rem,12vw,7.5rem);line-height:1;padding-right:54px;filter:drop-shadow(0 8px 14px rgba(40,10,120,.25));transition:transform .25s}
+.banner:hover .art{transform:rotate(-6deg) scale(1.06)}
+.art.letters{font-family:var(--display);font-weight:800;color:rgba(255,255,255,.55);filter:none;font-size:clamp(3.5rem,10vw,6rem);letter-spacing:-.05em}
+.save{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:10px;border:0;background:var(--card);display:grid;place-items:center}
+.save[aria-pressed="true"] svg{fill:var(--accent);stroke:var(--accent)}
+.body{padding:20px 12px 8px}
+.kick{color:var(--accent);font-family:var(--display);font-weight:800;font-size:1.2rem}
+.mean{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.08;letter-spacing:-.02em;margin:2px 0 8px}
+.mean.long{font-size:1.5rem;line-height:1.2}
+.desc{font-size:1.2rem;margin:0 0 12px;max-width:62ch}
+.lit{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:1.1rem;margin:0}
+.lit dt{font-weight:700;color:var(--muted)}.lit dd{margin:0;max-width:60ch}
+.flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.flag{font-size:.78rem;font-weight:700;border-radius:99px;padding:3px 10px;border:1.5px solid var(--line);color:var(--muted)}
+.flag.w{border-color:var(--bad);color:var(--bad)}
+.sec{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.sec h3{font-size:1.3rem;margin-bottom:12px}
+.chat{display:flex;flex-direction:column;gap:10px}
+.bub{max-width:78%;padding:10px 18px;border-radius:20px;font-size:1.15rem;background:var(--subtle);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.bub.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700;border-radius:20px;border-bottom-right-radius:6px}
+.note{color:var(--muted);font-size:.82rem;margin:8px 0 0}
+.rel{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rel b{font-family:var(--display);font-size:1.15rem;margin-right:6px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.acts .pill{font-size:.88rem}
+</style>
+  <article class="card detail" id="detail" aria-live="polite"></article>
+</div>
+
+<style>
+.solo{max-width:760px;margin:0 auto 40px;padding:26px}
+.solo h2{font-size:2rem;margin-bottom:6px}
+.solo p.lead{color:var(--muted);margin:0 0 18px}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.qhead{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.qhead .tile{width:76px;height:72px;font-size:2.3rem;flex:none}
+.qhead .tile.sm{font-size:1.05rem}.qhead .tile.md{font-size:1.4rem}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:1.05rem}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good);font-weight:700}
+.opt.wrong{border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.after{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--soft)}
+.cta{margin-top:16px;padding:12px 22px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:1.05rem}
+.score{font-family:var(--display);font-weight:800;font-size:4rem;line-height:1;color:var(--accent)}
+textarea{width:100%;min-height:110px;font:inherit;font-size:1.1rem;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.tries{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.out{margin-top:18px;font-size:1.25rem;line-height:1.9;overflow-wrap:anywhere}
+.hit{border:0;background:var(--soft);color:var(--accent);font-weight:700;border-radius:7px;padding:1px 6px;border-bottom:2px solid var(--accent)}
+.hit.maybe{background:none;border-bottom-style:dashed;color:inherit}
+.found{display:grid;gap:10px;margin-top:16px}
+.found button{text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.found b{font-family:var(--display);font-size:1.1rem}
+.found small{color:var(--muted)}
+#lab{margin-top:26px;max-width:820px}
+.labhead,.rowline,.choices,.switch{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.labhead,.rowline{justify-content:space-between}
+.labhead{margin-bottom:10px}
+.switch{background:var(--subtle);border-radius:12px;padding:4px;gap:2px}
+.switch button{border:0;background:transparent;font-size:.94rem;font-weight:700;padding:9px 14px;border-radius:9px}
+.switch [aria-pressed=true]{color:var(--accent);background:white;box-shadow:0 1px 4px #25155322}
+.stage{background:#f6f3ff;padding:22px;border-radius:16px;margin-bottom:20px}
+.stage .rowline{margin-bottom:16px;border-bottom:1px solid #ded6f6;padding-bottom:12px}
+.stage .bub:not(.me){background:white;border-color:#e7e1f6}
+.stage .chat small{margin-bottom:-6px}
+#lab small,.stage .rowline span{font-weight:600;color:var(--muted)}
+.choices{margin:12px 0 20px}
+.choices button{min-height:44px;font-size:1.05rem}
+.choices button:hover{border-color:var(--accent)}
+.emojis button{font-size:1.55rem;flex:1;padding:6px;border-radius:14px}
+.emojis [aria-pressed=true]{background:var(--soft);border-color:var(--accent)}
+.reading{padding:16px 18px;background:var(--subtle);border-radius:14px;margin-bottom:18px}
+.reading strong{color:var(--accent)}
+.reading p{margin:5px 0 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#lab .cta{margin:0}
+@media(max-width:600px){
+  #lab{padding:14px;margin-top:14px}
+  .pair{grid-template-columns:1fr;gap:0}
+  .stage{padding:14px}
+  .switch button,.tab{padding:10px 7px;font-size:.9rem}
+  .stage .bub{font-size:1rem;max-width:92%}
+  .emojis{display:grid;grid-template-columns:repeat(3,1fr)}
+  .nav .wrap{gap:0}
+  .logo{padding:8px 0}
+}
+#lab .switch{margin:0 0 16px;padding:5px;gap:4px}
+#lab .switch button{flex:auto;min-height:42px}
+#lab .lead{font-size:1rem}
+#lab .controls,.boardhead{margin:0 0 14px}
+#lab select,#lab input{background:white;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+#lab select{margin-left:6px}
+.field{display:grid;gap:6px;margin-bottom:12px;font-weight:600}
+.field input{width:100%;min-width:0}
+#bubble{overflow-wrap:anywhere;white-space:pre-wrap}
+#lab .emojis{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.labfoot{border-top:1px solid var(--line);margin-top:22px;padding-top:14px;color:var(--muted);font-size:.88rem}
+.match{display:grid;grid-template-columns:2fr 3fr;gap:14px}
+.match>div{display:grid;grid-template-rows:repeat(4,auto);gap:8px}
+.match button,.short button{text-align:center;overflow-wrap:anywhere;padding:10px;min-height:56px}
+.match button:disabled{opacity:1;color:var(--muted)}
+.match button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.match button.right{background:#effbf4;color:#12643a}
+.short{grid-template-columns:repeat(2,minmax(0,1fr))}
+.actions{margin-top:16px}
+#lab .opt:disabled{opacity:1}
+@media(max-width:550px){#lab .emojis{grid-template-columns:repeat(4,1fr)}.match{gap:6px}.match .opt{font-size:.9rem;padding:7px}#lab select{max-width:155px}}
+.arena{text-align:center;padding:24px 28px;border-radius:20px;background:linear-gradient(125deg,#f3efff,#e7dfff);overflow-wrap:anywhere}
+.arena .rowline,.arena small{font-weight:800;color:#5321bc!important;letter-spacing:.04em}
+.arena p{max-width:45ch;margin:10px auto;font-size:1.16rem}
+.duo{display:flex;align-items:center;justify-content:center;margin:20px auto;font-size:2.2rem}
+.duo span{background:white;border-radius:18px;padding:10px 14px;box-shadow:0 4px 12px #41237215;transform:rotate(-12deg)}
+.duo span+span{transform:rotate(12deg)}
+.duo span:nth-child(2){transform:translateY(-6px);z-index:1;font-size:2.7rem}
+.livecard{min-height:215px;display:grid;align-content:center}
+.livecard h2{font-size:clamp(2rem,5vw,3.4rem);margin:10px 0 0}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.judge button{border:0;border-radius:14px;padding:14px;font-size:1.24rem;font-weight:800;color:#fff;background:#252135}
+.judge button+button{background:var(--accent)}
+.judge button:active{transform:scale(.97)}
+.judge button:disabled{opacity:.65}
+.verdict{min-height:60px;text-align:center;padding:14px 0}
+#rushTime{font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent)}
+#lab .switch [data-mode=rush]{color:var(--accent)}
+</style>
+<section class="card solo" id="lab" hidden></section>
+<section class="card solo" id="quiz" hidden></section>
+<section class="card solo" id="decode" hidden>
+  <h2>Decode a message</h2>
+  <p class="lead">Paste a text or comment. Slang, acronyms and emoji from the dictionary are highlighted, and you can tap any of them to read the entry.</p>
+  <label for="msg" hidden>Message</label>
+  <textarea id="msg" placeholder="Type or paste a message here"></textarea>
+  <div class="tries" id="tries"></div>
+  <div class="out" id="out"></div>
+  <div class="found" id="found"></div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:.88rem}
+footer p{max-width:80ch;margin:0 0 6px}footer a{color:var(--accent)}
+</style>
+<footer><div class="wrap">
+  <p><b>Capstone project draft, December 2026.</b> Recent slang, generational emoji uses and words of the year were checked against the sources below. Other entries are a first draft and still need checking. Example conversations are written for illustration and are not quotes from real people. Some entries are sexual, vulgar or drug-related; they are included because misreading them causes the most trouble.</p>
+  <p>Sources: <a href="https://www.mentalfloss.com/language/slang/top-gen-alpha-slang-2026">Mental Floss</a>, <a href="https://www.weareteachers.com/teen-slang/">WeAreTeachers</a>, <a href="https://www.smithsonianmag.com/smart-news/the-2026-words-of-the-year-are-here-from-slopaganda-to-maxxing-the-choices-highlight-angst-in-the-age-of-ai-180989992/">Smithsonian Magazine</a>, <a href="https://www.dictionary.com/e/gen-z-explains-emoji-to-millennials/">Dictionary.com</a>, <a href="https://blog.emojipedia.org/whats-new-in-unicode-17-0/">Emojipedia</a>.</p>
+</div></footer>
+
+<script>
+const DATA=[{"c":"w","h":"ate","t":"Past tense of 'eat'","n":"Did something perfectly, as in 'she ate that'"},{"c":"w","h":"aura","t":"The atmosphere around a person or place. In spiritual belief, an energy field","n":"A person's coolness, scored in 'aura points' that can be won or lost"},{"c":"w","h":"bag","t":"A container for carrying things","n":"A large sum of money. To 'secure the bag' is to get paid"},{"c":"w","h":"banger","t":"British slang for a sausage. Also a firework","n":"An excellent song, or anything excellent"},{"c":"w","h":"based","t":"Founded on something, as in 'based on facts'","n":"Admirably true to your own opinion, whatever others think"},{"c":"w","h":"basic","t":"Simple, fundamental","n":"Unoriginal, following mainstream trends"},{"c":"w","h":"beef","t":"Meat from a cow","n":"A feud or grudge, as in 'they have beef'"},{"c":"w","h":"bench","t":"To take a player out of a game","n":"To keep a romantic interest waiting as a backup option"},{"c":"w","h":"bet","t":"To wager money","n":"'OK', 'deal', 'you're on'"},{"c":"w","h":"body count","t":"The number of people killed in a battle or disaster","n":"The number of people someone has slept with"},{"c":"w","h":"bop","t":"To hit lightly. Also a style of jazz","n":"A catchy song. Among teenagers, also an insult for a girl seen as promiscuous"},{"c":"w","h":"bread","t":"Food baked from flour","n":"Money"},{"c":"w","h":"brat","t":"A badly behaved child","n":"Confident, messy and out for a good time, as a compliment. Collins's word of the year for 2024"},{"c":"w","h":"buff","t":"To polish. Also muscular","n":"To make something stronger in a game update"},{"c":"w","h":"buns","t":"Bread rolls","n":"Terrible"},{"c":"w","h":"camp","t":"To sleep outdoors in a tent","n":"To hide in one spot in a game and wait for opponents"},{"c":"w","h":"cancel","t":"To call off an event or a booking","n":"To withdraw support from a public figure over an offence"},{"c":"w","h":"cap","t":"A hat with a peak","n":"A lie. 'No cap' means 'for real'"},{"c":"w","h":"carry","t":"To hold something and move it","n":"To win a game for your whole team"},{"c":"w","h":"catfish","t":"A freshwater fish with whiskers","n":"To deceive someone online with a fake identity"},{"c":"w","h":"chat","t":"An informal conversation","n":"A streamer's audience. Now a jokey way to address anyone, as in 'chat, is this real?'"},{"c":"w","h":"chopped","t":"Cut into pieces","n":"Ugly, unappealing"},{"c":"w","h":"clean","t":"Free from dirt","n":"Sharp, stylish, neatly done"},{"c":"w","h":"clock","t":"A device that tells the time","n":"To notice something or call it out, as in 'clock it'"},{"c":"w","h":"clout","t":"A heavy blow. Also political influence","n":"Influence and popularity online. A 'clout chaser' seeks fame through others"},{"c":"w","h":"clutch","t":"To grip tightly. Also part of a car","n":"Coming through at the decisive moment"},{"c":"w","h":"cold","t":"Low in temperature","n":"Impressively, ruthlessly cool"},{"c":"w","h":"cook","t":"To prepare food","n":"To do something extremely well. 'Let him cook' means leave him to it"},{"c":"w","h":"cooked","t":"Prepared by heating","n":"Finished, doomed, as in 'we're cooked'"},{"c":"w","h":"cope","t":"To deal with something difficult","n":"A weak excuse that explains away a loss. Often said as a taunt"},{"c":"w","h":"cracked","t":"Broken, with lines on the surface","n":"Extremely skilled at a game"},{"c":"w","h":"crash out","t":"To fall asleep suddenly, or to be knocked out of a contest","n":"To lose control and act recklessly"},{"c":"w","h":"cringe","t":"A verb meaning to shrink back in fear or embarrassment","n":"An adjective meaning embarrassing, as in 'that's so cringe'"},{"c":"w","h":"curve","t":"A bend in a line or road","n":"To turn down someone's romantic advance"},{"c":"w","h":"dead","t":"No longer alive","n":"Laughing very hard, as in 'I'm dead'"},{"c":"w","h":"demure","t":"Modest and reserved","n":"A playful label for doing anything politely or tastefully, from the 2024 catchphrase 'very demure, very mindful'"},{"c":"w","h":"dope","t":"Illegal drugs. Also a stupid person","n":"Cool. Older slang that is still understood"},{"c":"w","h":"drag","t":"To pull along the ground","n":"To criticise or mock someone in public"},{"c":"w","h":"drip","t":"A falling drop of liquid","n":"A stylish outfit or sense of style"},{"c":"w","h":"energy","t":"Physical or electrical power","n":"The vibe a person gives off, as in 'main character energy'"},{"c":"w","h":"era","t":"A long period of history","n":"A personal phase, as in 'in my gym era'"},{"c":"w","h":"extra","t":"More than is needed","n":"Over the top, dramatic"},{"c":"w","h":"fam","t":"Short for 'family'","n":"Close friends, people you treat as family"},{"c":"w","h":"finesse","t":"Delicate skill","n":"To get what you want through smooth talk or trickery"},{"c":"w","h":"fire","t":"Flames, burning","n":"Excellent, as in 'that song is fire'"},{"c":"w","h":"fit","t":"Healthy and in good shape","n":"An outfit, as in 'fit check'"},{"c":"w","h":"flex","t":"To bend or tense a muscle","n":"To show off. Also the thing shown off"},{"c":"w","h":"flop","t":"To fall or sit down heavily","n":"A failure, or to fail publicly. A 'flop era' is a bad patch"},{"c":"w","h":"fumble","t":"To drop a ball clumsily","n":"To lose a romantic chance through your own mistake"},{"c":"w","h":"gas","t":"A state of matter. In the US, petrol","n":"Excellent. To 'gas someone up' is to hype them"},{"c":"w","h":"gatekeep","t":"To control who is allowed through a gate","n":"To keep a product, tip or hobby to yourself so others can't enjoy it"},{"c":"w","h":"ghost","t":"The spirit of a dead person","n":"To cut off all contact without explanation"},{"c":"w","h":"glaze","t":"A shiny coating on pottery or a doughnut","n":"To praise someone far too much"},{"c":"w","h":"goat","t":"A farm animal","n":"GOAT, 'greatest of all time'"},{"c":"w","h":"grind","t":"To crush into powder","n":"To work hard and repetitively towards a goal. Also the work itself"},{"c":"w","h":"hard","t":"Solid, or difficult","n":"Impressive, intense, as in 'this song goes hard'"},{"c":"w","h":"heated","t":"Made warm","n":"Angry, worked up"},{"c":"w","h":"ick","t":"An exclamation of disgust","n":"A sudden feeling of being put off someone you were attracted to"},{"c":"w","h":"iconic","t":"Widely recognised as a symbol of something","n":"Memorable in the best way. Used for small things too, such as a funny reply"},{"c":"w","h":"Karen","t":"A woman's first name","n":"An entitled woman who complains and asks for the manager. Derogatory"},{"c":"w","h":"king, queen","t":"Monarchs","n":"Praise for anyone who does well, as in 'yes, queen'"},{"c":"w","h":"lit","t":"Illuminated, or set on fire","n":"Exciting, excellent. Now dated"},{"c":"w","h":"literally","t":"In the exact sense of the words, not figuratively","n":"Pure emphasis, as in 'I literally died'"},{"c":"w","h":"locked in","t":"Shut inside a room","n":"Fully focused"},{"c":"w","h":"lowkey","t":"'Low-key', an adjective meaning quiet and restrained","n":"An adverb meaning 'slightly' or 'secretly', as in 'I lowkey love it'. Its opposite is 'highkey'"},{"c":"w","h":"lurk","t":"To wait in hiding","n":"To read posts without ever commenting"},{"c":"w","h":"main character","t":"The protagonist of a story","n":"A person who acts as if the story is about them. Praise or criticism"},{"c":"w","h":"menace","t":"A threat or danger","n":"A mischievous person, said with affection"},{"c":"w","h":"mid","t":"The middle","n":"Mediocre, a let-down"},{"c":"w","h":"mood","t":"A state of mind","n":"'I feel exactly like that'"},{"c":"w","h":"mother","t":"A female parent","n":"A woman admired as an icon, as in 'she is mother'"},{"c":"w","h":"nerf","t":"Nerf, a brand of foam toy guns","n":"To make something weaker in a game update"},{"c":"w","h":"nonchalant","t":"Calm and unconcerned","n":"A personality type that acts unbothered. Said as praise or with an eye-roll"},{"c":"w","h":"NPC","t":"Non-player character, a game character controlled by the computer","n":"A person who seems to have no thoughts of their own"},{"c":"w","h":"Ohio","t":"A state in the American Midwest","n":"Weird, bizarre. A Gen Alpha meme, now fading"},{"c":"w","h":"opp","t":"Short for 'opposition' or 'opponent'","n":"An enemy or rival"},{"c":"w","h":"orbit","t":"The path of a planet or satellite","n":"To stop talking to someone but keep watching their posts"},{"c":"w","h":"parasocial","t":"A 1956 academic term for an audience's one-sided bond with a media figure","n":"An everyday word for fans feeling close to a creator who doesn't know them. Cambridge's word of the year for 2025"},{"c":"w","h":"performative","t":"A linguistics term for a sentence that performs an act, such as 'I promise'","n":"Done only for show, as in 'performative activism'"},{"c":"w","h":"plug","t":"An electrical connector, or a stopper","n":"Someone who can get you things. As a verb, to promote your own work"},{"c":"w","h":"pressed","t":"Squeezed or ironed flat","n":"Upset, bothered, as in 'why are you so pressed?'"},{"c":"w","h":"problematic","t":"Causing a difficulty","n":"Socially offensive, used of people and of their past statements"},{"c":"w","h":"pull","t":"To draw something towards you","n":"To attract romantic partners, as in 'he can't pull'"},{"c":"w","h":"purr","t":"The sound a contented cat makes","n":"'Yes', 'nicely done'"},{"c":"w","h":"ratio","t":"The relationship between two numbers","n":"When a reply gets more likes than the post it answers, a sign the post was unpopular"},{"c":"w","h":"read","t":"To look at and understand written words","n":"To pick someone's flaws apart in a witty way"},{"c":"w","h":"receipts","t":"Proofs of purchase","n":"Screenshots or messages kept as proof"},{"c":"w","h":"red flag","t":"A flag that signals danger","n":"A warning sign in someone you are dating. Hence green, beige and pink flags"},{"c":"w","h":"rent-free","t":"Without paying rent","n":"Stuck in your thoughts, as in 'living in my head rent-free'"},{"c":"w","h":"roster","t":"A list of the members of a team","n":"The set of people someone is casually dating at the same time"},{"c":"w","h":"salty","t":"Tasting of salt","n":"Bitter or sulky after losing out"},{"c":"w","h":"savage","t":"Fierce and violent","n":"Impressively blunt or ruthless. A compliment"},{"c":"w","h":"serve","t":"To bring food or drink to someone","n":"To present a striking look or attitude, as in 'she's serving'"},{"c":"w","h":"shade","t":"Shelter from the sun","n":"Subtle disrespect, as in 'throwing shade'"},{"c":"w","h":"ship","t":"A large boat","n":"To want two people to become a couple. From 'relationship'"},{"c":"w","h":"shook","t":"A dialect past tense of 'shake'","n":"Shocked, shaken, as in 'I'm shook'"},{"c":"w","h":"sick","t":"Ill","n":"Very cool"},{"c":"w","h":"side quest","t":"An optional mission in a video game","n":"A spontaneous detour from what you were meant to be doing"},{"c":"w","h":"sigma","t":"The 18th letter of the Greek alphabet","n":"A self-reliant 'lone wolf' man. Used as praise and as mockery"},{"c":"w","h":"simp","t":"Short for 'simpleton', a foolish person","n":"Someone who does far too much for a person they fancy"},{"c":"w","h":"slaps","t":"Hits with an open hand","n":"Is excellent, said of a song or food, as in 'this song slaps'"},{"c":"w","h":"slay","t":"To kill violently","n":"To do something brilliantly. Also just 'great!'"},{"c":"w","h":"slop","t":"Liquid food waste fed to pigs","n":"Low-quality content mass-produced by AI. Merriam-Webster's word of the year for 2025"},{"c":"w","h":"smash","t":"To break into pieces","n":"To have sex. Vulgar"},{"c":"w","h":"smoke","t":"The cloud given off by a fire","n":"Conflict, as in 'you don't want smoke with me'"},{"c":"w","h":"snack","t":"A small amount of food between meals","n":"An attractive person"},{"c":"w","h":"snatched","t":"Grabbed quickly","n":"Looking flawless, especially of an outfit or a waistline"},{"c":"w","h":"snowflake","t":"A flake of snow","n":"An insult for someone seen as too easily offended"},{"c":"w","h":"spill","t":"To let liquid fall out of a container","n":"To reveal gossip, as in 'spill!'"},{"c":"w","h":"stan","t":"The obsessed fan in Eminem's 2000 song 'Stan'","n":"A devoted fan. As a verb, to support someone passionately"},{"c":"w","h":"sus","t":"Short for 'suspicious' or 'suspect', mostly in police slang","n":"Shady, not to be trusted. Spread worldwide through the game Among Us in 2020"},{"c":"w","h":"sweaty","t":"Covered in sweat","n":"Trying far too hard to win a casual game"},{"c":"w","h":"tea","t":"A hot drink","n":"Gossip. To 'spill the tea' is to share it"},{"c":"w","h":"thirsty","t":"Needing a drink","n":"Openly desperate for attention or affection"},{"c":"w","h":"throw","t":"To send something through the air","n":"To lose a game on purpose or through careless play"},{"c":"w","h":"tilted","t":"Leaning at an angle","n":"So frustrated that you start playing badly"},{"c":"w","h":"touch grass","t":"Literally, to put your hand on grass","n":"'Go outside, you spend too much time online'"},{"c":"w","h":"toxic","t":"Poisonous","n":"Harmful to be around, said of people, relationships and workplaces"},{"c":"w","h":"trash","t":"Rubbish, household waste","n":"Terrible, as in 'that film was trash'"},{"c":"w","h":"tripping","t":"Stumbling over something","n":"Overreacting or being unreasonable, as in 'you're tripping'"},{"c":"w","h":"troll","t":"A creature from Scandinavian folklore","n":"Someone who posts to provoke others. As a verb, to wind people up"},{"c":"w","h":"tuff","t":"A respelling of 'tough', meaning strong or difficult","n":"Cool, impressive"},{"c":"w","h":"twin","t":"One of two children born at the same birth","n":"A close friend who is just like you. Used as a form of address"},{"c":"w","h":"unc","t":"Short for 'uncle'","n":"Anyone who seems old or out of touch, often said fondly"},{"c":"w","h":"unhinged","t":"Mentally unbalanced","n":"Chaotic in an entertaining way. Often a compliment"},{"c":"w","h":"valid","t":"Legally or logically sound","n":"Reasonable, worth respecting, as in 'your feelings are valid'"},{"c":"w","h":"vibe","t":"Short for 'vibration'. Also 1960s slang for a feeling a place gives off","n":"A mood or atmosphere. As a verb, to relax or get along"},{"c":"w","h":"W, L","t":"Two letters of the alphabet","n":"A win and a loss. 'Huge W' is praise, 'take the L' means accept defeat"},{"c":"w","h":"wholesome","t":"Good for your health or morals","n":"Heartwarming and innocent, said of posts and videos"},{"c":"w","h":"wig","t":"A covering of false hair","n":"An exclamation of amazement, as if your wig flew off. Fan slang, now fading"},{"c":"w","h":"wild","t":"Living in nature, untamed","n":"Shocking or hard to believe, as in 'that's wild'"},{"c":"w","h":"woke","t":"Past tense of 'wake'","n":"Alert to social injustice. Now often used as an insult for progressive views"},{"c":"w","h":"yap","t":"The sharp bark of a small dog","n":"To talk at length about nothing much. A person who does it is a 'yapper'"},{"c":"n","h":"6-7 (six-seven)","t":"A lyric from the Skrilla song 'Doot Doot (6 7)', viral on TikTok in 2025","n":"A nonsense shout with no meaning, said with both hands moving like scales. Dictionary.com's word of the year for 2025"},{"c":"n","h":"algospeak","t":"algorithm + speak","n":"Code words that get past content filters, such as 'unalive' and 'seggs'"},{"c":"n","h":"aura farming","t":"aura + farming, the gaming term for collecting points","n":"Doing something on purpose to look cool"},{"c":"n","h":"bed rotting","t":"bed + rotting","n":"Spending the whole day in bed, usually on your phone"},{"c":"n","h":"beige flag","t":"A play on 'red flag', from TikTok in 2023","n":"An odd habit in a partner that is neither good nor bad"},{"c":"n","h":"bestie","t":"best (friend) + -ie","n":"A close friend. Also a friendly way to address a stranger online"},{"c":"n","h":"bougie","t":"Shortening of 'bourgeois'","n":"Fancy, or acting fancier than you are. Also spelled 'boujee'"},{"c":"n","h":"brain rot","t":"brain + rot. First recorded in Thoreau's Walden (1854) and revived online","n":"The dulling effect of too much low-quality content, or the content itself. Oxford's word of the year for 2024"},{"c":"n","h":"bruh","t":"A spelling of how 'bro' is pronounced","n":"A reaction of disbelief or exasperation"},{"c":"n","h":"bussin","t":"From 'busting', in African American English","n":"Delicious, or just very good"},{"c":"n","h":"cheugy","t":"Coined by a US high-school student in 2013, viral in 2021","n":"Out of date and trying too hard to be trendy. Itself now dated"},{"c":"n","h":"clanker","t":"The Star Wars insult for battle droids","n":"A put-down for AI systems and robots"},{"c":"n","h":"copium","t":"cope + opium","n":"Comforting self-deception after a loss"},{"c":"n","h":"cottagecore","t":"cottage + -core","n":"An aesthetic of idealised country life, with baking, gardens and linen dresses"},{"c":"n","h":"crine","t":"A respelling of 'crying'","n":"Laughing so hard you cry"},{"c":"n","h":"cuffing season","t":"From 'cuffed', slang for being tied to a partner","n":"The colder months, when people look for a partner to settle in with"},{"c":"n","h":"deadass","t":"dead + ass, from New York slang","n":"'Seriously', 'I mean it'"},{"c":"n","h":"delulu","t":"Shortening of 'delusional', from K-pop fan communities","n":"Holding unrealistic hopes, especially about romance"},{"c":"n","h":"doomscroll","t":"doom + scroll","n":"To keep scrolling through bad news"},{"c":"n","h":"doxx","t":"From 'docs', short for documents","n":"To publish someone's private details online"},{"c":"n","h":"edgelord","t":"edge (as in 'edgy') + lord","n":"Someone who posts shocking opinions to seem daring"},{"c":"n","h":"Fanum tax","t":"Named after the streamer Fanum, who 'taxed' his friends' meals","n":"Taking a share of a friend's food"},{"c":"n","h":"finna","t":"From 'fixing to', in African American English","n":"'Going to', as in 'I'm finna leave'"},{"c":"n","h":"finsta","t":"fake + Insta(gram)","n":"A private second account for close friends only"},{"c":"n","h":"fit check","t":"fit (outfit) + check","n":"Showing your outfit to the camera for approval"},{"c":"n","h":"friendslop","t":"friend + slop","n":"Light co-op video games made for playing with friends"},{"c":"n","h":"gaslight","t":"The 1938 play and 1944 film Gaslight","n":"To make someone doubt their own memory or judgement"},{"c":"n","h":"ghost job","t":"ghost + job","n":"A job advert the employer has no intention of filling"},{"c":"n","h":"girl dinner","t":"A 2023 TikTok trend","n":"A meal put together from snacks and leftovers"},{"c":"n","h":"girl math","t":"A 2023 TikTok trend","n":"Playful logic that justifies a purchase"},{"c":"n","h":"girlboss","t":"girl + boss, from the 2014 book #Girlboss","n":"An ambitious businesswoman. Praise in the 2010s, mostly ironic now"},{"c":"n","h":"glow up","t":"A play on 'grow up'","n":"A striking improvement in looks or confidence"},{"c":"n","h":"goblin mode","t":"goblin + mode","n":"Lazy, messy, self-indulgent behaviour with no apology. Oxford's word of the year for 2022"},{"c":"n","h":"gyatt","t":"An exaggerated pronunciation of 'goddamn'","n":"An exclamation at someone's large backside"},{"c":"n","h":"hits different","t":"From African American English, spread through music and TikTok","n":"Lands in a special way that is hard to explain"},{"c":"n","h":"hot take","t":"From sports journalism, an opinion served 'hot'","n":"A deliberately provocative opinion"},{"c":"n","h":"humblebrag","t":"humble + brag","n":"A boast disguised as modesty"},{"c":"n","h":"huzz","t":"An altered form of 'hoes'","n":"Attractive girls or women. Can be offensive"},{"c":"n","h":"incel","t":"involuntary + celibate","n":"A member of an online subculture of men who blame women for their lack of a partner"},{"c":"n","h":"it's giving","t":"From Black and Latino LGBTQ ballroom culture","n":"'It has the feel of', as in 'it's giving 2010'"},{"c":"n","h":"looksmaxxing","t":"looks + maxxing, from online men's forums","n":"Trying to make yourself as attractive as possible"},{"c":"n","h":"love bombing","t":"Coined in the 1970s to describe how cults recruit","n":"Overwhelming a new partner with affection in order to control them"},{"c":"n","h":"mansplain","t":"man + explain","n":"Of a man, to explain something to a woman in a patronising way"},{"c":"n","h":"maxxing","t":"From 'maximizing'","n":"Optimising one thing to the extreme, as in sleepmaxxing. Dictionary.com's word of the year for 2026"},{"c":"n","h":"menty b","t":"Shortening of 'mental breakdown'","n":"A mental breakdown, said lightly"},{"c":"n","h":"mewing","t":"Named after the British orthodontist John Mew","n":"Pressing the tongue to the roof of the mouth in the hope of a sharper jawline"},{"c":"n","h":"mogging","t":"From AMOG, 'alpha male of the group', in online men's forums","n":"Outshining someone in looks or ability. Collins's word of the year for 2026"},{"c":"n","h":"nepo baby","t":"nepotism + baby","n":"A celebrity's child whose career got a head start from the family name"},{"c":"n","h":"no cap","t":"From 'capping', lying or bragging, in African American English","n":"'No lie', 'for real'"},{"c":"n","h":"normie","t":"normal + -ie","n":"An ordinary person with mainstream tastes"},{"c":"n","h":"OK boomer","t":"A 2019 TikTok catchphrase","n":"A dismissive reply to an older person seen as out of touch"},{"c":"n","h":"p(doom)","t":"The maths notation for 'probability of doom', from AI researchers","n":"A person's estimate of the chance that AI ends in catastrophe"},{"c":"n","h":"periodt","t":"'Period' with an emphatic t, from African American English","n":"'End of discussion'"},{"c":"n","h":"pick-me","t":"From the plea 'pick me, choose me'","n":"Someone who puts down their own gender to win the other's approval"},{"c":"n","h":"pookie","t":"An old pet name, revived on TikTok","n":"An affectionate name for a partner or close friend"},{"c":"n","h":"quiet quitting","t":"quiet + quitting, viral on TikTok in 2022","n":"Doing only what your job strictly requires"},{"c":"n","h":"rage bait","t":"rage + bait","n":"Posts designed to make people angry so that they engage. Oxford's word of the year for 2025"},{"c":"n","h":"rizz","t":"The middle of 'charisma', popularised by the streamer Kai Cenat","n":"Charm, skill at flirting. Oxford's word of the year for 2023"},{"c":"n","h":"say less","t":"From African American English","n":"'I understand, no need to explain'"},{"c":"n","h":"shitpost","t":"shit + post","n":"A deliberately pointless or absurd post. Vulgar"},{"c":"n","h":"situationship","t":"situation + relationship","n":"A romance that nobody has defined"},{"c":"n","h":"skibidi","t":"The YouTube animation series Skibidi Toilet","n":"A nonsense word that can mean good, bad or nothing at all"},{"c":"n","h":"sksksk","t":"A keyboard smash of s and k","n":"Typed laughter or excitement. Tied to the 2019 'VSCO girl' trend, now dated"},{"c":"n","h":"slopaganda","t":"slop + propaganda","n":"Low-quality propaganda made with AI. Oxford's word of the year for 2026"},{"c":"n","h":"sneaky link","t":"sneaky + link (to 'link up', meet)","n":"Someone you are seeing in secret"},{"c":"n","h":"soft launch","t":"Borrowed from the marketing term for a quiet product release","n":"Hinting at a new partner online without showing their face. A 'hard launch' is the full reveal"},{"c":"n","h":"stonks","t":"A deliberate misspelling of 'stocks', from a 2017 meme","n":"A jokey word for stocks, or for any bad financial decision"},{"c":"n","h":"talking stage","t":"talking + stage","n":"The getting-to-know-you period before two people start dating"},{"c":"n","h":"thirst trap","t":"thirst (desire) + trap","n":"A photo posted to attract sexual attention"},{"c":"n","h":"tradwife","t":"traditional + wife","n":"A woman who promotes a traditional homemaker role online"},{"c":"n","h":"unalive","t":"un- + alive","n":"A stand-in for 'die' or 'kill' that gets past content filters"},{"c":"n","h":"understood the assignment","t":"A school phrase turned into praise on TikTok in 2021","n":"Did exactly what was called for, and did it well"},{"c":"n","h":"vibe check","t":"vibe + check","n":"A quick read of someone's mood or attitude"},{"c":"n","h":"vibe coding","t":"Coined by the AI researcher Andrej Karpathy in 2025","n":"Building software by describing what you want to an AI"},{"c":"n","h":"womp womp","t":"Imitates the 'sad trombone' sound from game shows","n":"'Too bad', said with no sympathy at all"},{"c":"n","h":"yassify","t":"'yas' (an excited yes) + -ify","n":"To edit a photo with heavy beauty filters, usually as a joke"},{"c":"n","h":"yeet","t":"A 2014 dance and the Vine videos that followed","n":"To throw something hard. Also a shout of excitement. Now dated"},{"c":"n","h":"zaddy","t":"A play on 'daddy'","n":"A stylish, attractive older man"},{"c":"n","h":"zoomer","t":"Gen Z + boomer","n":"A member of Generation Z"},{"c":"a","h":"AF","t":"as fuck","n":"'Extremely', as in 'tired af'. Vulgar"},{"c":"a","h":"AFK","t":"away from keyboard","n":"Not at the screen. Also used for being mentally absent"},{"c":"a","h":"AITA","t":"am I the asshole","n":"Asks strangers to judge a personal dispute. From a Reddit forum"},{"c":"a","h":"AMA","t":"ask me anything","n":"An open question-and-answer session"},{"c":"a","h":"ASL","t":"age, sex, location, or as hell","n":"In 1990s chat rooms, 'age, sex, location?' Now 'as hell', as in 'tired asl'"},{"c":"a","h":"ATP","t":"at this point","n":"'By now', 'as things stand'. Not a cash machine or 'at the moment'"},{"c":"a","h":"BC","t":"because","n":"A shortened 'because', as in 'late bc of traffic'"},{"c":"a","h":"BF, GF","t":"boyfriend, girlfriend","n":"A partner. Not 'best friend' or 'good friend'"},{"c":"a","h":"BFF","t":"best friends forever","n":"A closest friend"},{"c":"a","h":"BRB","t":"be right back","n":"'Back in a moment'. Dates from early chat rooms"},{"c":"a","h":"BTW","t":"by the way","n":"Adds a side note or changes the subject"},{"c":"a","h":"CW, TW","t":"content warning, trigger warning","n":"A heads-up at the top of a post about upsetting material"},{"c":"a","h":"DM","t":"direct message","n":"A private message. To 'slide into the DMs' is to message someone you fancy"},{"c":"a","h":"DNI","t":"do not interact","n":"A request in a profile for certain people to stay away"},{"c":"a","h":"DTR","t":"define the relationship","n":"The talk in which two people decide whether they are a couple"},{"c":"a","h":"DW","t":"don't worry","n":"'It's fine', reassurance"},{"c":"a","h":"ELI5","t":"explain like I'm five","n":"'Please explain this simply'"},{"c":"a","h":"FML","t":"fuck my life","n":"'Why does this always happen to me?' Vulgar"},{"c":"a","h":"FOMO","t":"fear of missing out","n":"Anxiety about being left out of what others are doing"},{"c":"a","h":"FR","t":"for real","n":"'Seriously', or agreement. Doubled as 'fr fr' for emphasis"},{"c":"a","h":"FT","t":"FaceTime","n":"A video call, as in 'ft me'. In music credits it means 'featuring'"},{"c":"a","h":"FWB","t":"friends with benefits","n":"Friends who sleep together without dating"},{"c":"a","h":"FWIW","t":"for what it's worth","n":"'This may or may not help', before an opinion"},{"c":"a","h":"FYI","t":"for your information","n":"'Just so you know'. Can sound pointed"},{"c":"a","h":"FYP","t":"For You page","n":"TikTok's personalised feed. 'On my FYP' means the algorithm showed it to me"},{"c":"a","h":"GG","t":"good game","n":"Said at the end of a match. Also 'that's over, we lost'"},{"c":"a","h":"GRWM","t":"get ready with me","n":"A video of someone getting ready while talking to the camera"},{"c":"a","h":"GTG","t":"got to go","n":"'I have to leave'. Also written G2G"},{"c":"a","h":"HBD","t":"happy birthday","n":"A quick birthday greeting"},{"c":"a","h":"HBU","t":"how about you","n":"'And you?'"},{"c":"a","h":"HMU","t":"hit me up","n":"'Contact me', 'message me'"},{"c":"a","h":"ICL","t":"I can't lie","n":"'To be honest'. A newer form of NGL"},{"c":"a","h":"ICYMI","t":"in case you missed it","n":"Used when reposting something from earlier"},{"c":"a","h":"IDC","t":"I don't care","n":"'It doesn't matter to me'"},{"c":"a","h":"IDEK","t":"I don't even know","n":"'I have no idea any more'"},{"c":"a","h":"IDGAF","t":"I don't give a fuck","n":"'I couldn't care less'. Vulgar"},{"c":"a","h":"IDK","t":"I don't know","n":"'No idea'"},{"c":"a","h":"IG","t":"Instagram, or I guess","n":"The app, or a reluctant 'I guess'. Context tells you which"},{"c":"a","h":"IJBOL","t":"I just burst out laughing","n":"A newer replacement for LOL, meaning a sudden real laugh"},{"c":"a","h":"IKR","t":"I know, right?","n":"Strong agreement"},{"c":"a","h":"ILY","t":"I love you","n":"Casual affection, lighter than writing the words out"},{"c":"a","h":"ILYSM","t":"I love you so much","n":"Warm affection between friends"},{"c":"a","h":"IMO","t":"in my opinion","n":"'As I see it'. IMHO adds 'humble'"},{"c":"a","h":"IMY","t":"I miss you","n":"Affection between friends or partners"},{"c":"a","h":"IRL","t":"in real life","n":"Offline, face to face"},{"c":"a","h":"ISTG","t":"I swear to God","n":"Emphasis, or a warning that you are losing patience"},{"c":"a","h":"IYKYK","t":"if you know, you know","n":"Marks an in-joke that only some people will get"},{"c":"a","h":"JK","t":"just kidding","n":"'I didn't mean that'"},{"c":"a","h":"JOMO","t":"joy of missing out","n":"Pleasure in staying home and skipping things. The opposite of FOMO"},{"c":"a","h":"LFG","t":"let's fucking go","n":"A cheer of excitement. Vulgar"},{"c":"a","h":"LMAO","t":"laughing my ass off","n":"Strong laughter. Mildly vulgar"},{"c":"a","h":"LMFAO","t":"laughing my fucking ass off","n":"A stronger LMAO. Vulgar"},{"c":"a","h":"LMK","t":"let me know","n":"'Tell me when you can'"},{"c":"a","h":"LOL","t":"laughing out loud","n":"Rarely real laughter now. It softens a message or fills a pause"},{"c":"a","h":"MB","t":"my bad","n":"A quick apology"},{"c":"a","h":"NBD","t":"no big deal","n":"'It's nothing', 'don't worry about it'"},{"c":"a","h":"NGL","t":"not gonna lie","n":"'Honestly', before an opinion or confession"},{"c":"a","h":"NP","t":"no problem","n":"'That's fine', 'you're welcome'"},{"c":"a","h":"NSFW","t":"not safe for work","n":"A warning that content is sexual or graphic"},{"c":"a","h":"NVM","t":"never mind","n":"'Forget what I just said'"},{"c":"a","h":"OFC","t":"of course","n":"'Naturally', 'obviously yes'"},{"c":"a","h":"OG","t":"original gangster","n":"An original, or someone respected for being there from the start"},{"c":"a","h":"OMFG","t":"oh my fucking God","n":"A stronger OMG. Vulgar"},{"c":"a","h":"OMG","t":"oh my God","n":"Surprise or excitement. Used by every generation"},{"c":"a","h":"OML","t":"oh my Lord","n":"A softer OMG"},{"c":"a","h":"OMW","t":"on my way","n":"'I'm coming', often sent before actually leaving"},{"c":"a","h":"ONG","t":"on God","n":"'I swear it's true'"},{"c":"a","h":"OOMF","t":"one of my followers","n":"A way to talk about a follower without naming them"},{"c":"a","h":"OOTD","t":"outfit of the day","n":"A post showing what you are wearing today"},{"c":"a","h":"OP","t":"original poster","n":"The person who started the thread. In gaming it means 'overpowered'"},{"c":"a","h":"OTP","t":"one true pairing","n":"A fan's favourite fictional couple"},{"c":"a","h":"PFP","t":"profile picture","n":"The avatar on a social media account"},{"c":"a","h":"PLS","t":"please","n":"A casual or pleading 'please'"},{"c":"a","h":"POV","t":"point of view","n":"Sets up a scene in a video caption, as in 'POV, you just got home'"},{"c":"a","h":"PSA","t":"public service announcement","n":"'Everyone should know this', before advice or a warning"},{"c":"a","h":"RN","t":"right now","n":"'At this moment', as in 'so tired rn'"},{"c":"a","h":"ROFL","t":"rolling on the floor laughing","n":"Helpless laughter. Dated"},{"c":"a","h":"RT","t":"retweet","n":"A repost. Typed alone as a reply, it means 'I agree'"},{"c":"a","h":"SMH","t":"shaking my head","n":"Disappointment or disbelief at something foolish"},{"c":"a","h":"SO","t":"significant other","n":"A partner, when you don't want to say boyfriend, girlfriend or spouse"},{"c":"a","h":"STFU","t":"shut the fuck up","n":"'Shut up'. Also amazement, like 'no way!' Vulgar"},{"c":"a","h":"SYBAU","t":"shut your bitch ass up","n":"'Shut up.' Vulgar. Spread in 2025"},{"c":"a","h":"TBF","t":"to be fair","n":"'In fairness', before giving the other side"},{"c":"a","h":"TBH","t":"to be honest","n":"'Frankly'. Often just softens an opinion"},{"c":"a","h":"TBT","t":"throwback Thursday","n":"A caption for posting an old photo. Now dated"},{"c":"a","h":"TF","t":"the fuck","n":"Short for 'what the fuck', as in 'tf is this?' Vulgar"},{"c":"a","h":"TFW","t":"that feeling when","n":"Sets up a relatable moment, usually with a picture"},{"c":"a","h":"TIL","t":"today I learned","n":"Introduces a surprising new fact"},{"c":"a","h":"TL;DR","t":"too long; didn't read","n":"Introduces a one-line summary of a long post"},{"c":"a","h":"TMI","t":"too much information","n":"'I didn't need to know that'. In Korea it means fun trivia, in English it is a complaint"},{"c":"a","h":"TS PMO","t":"this shit pisses me off","n":"'This is really annoying me.' Vulgar. Spread in 2025"},{"c":"a","h":"TTYL","t":"talk to you later","n":"A goodbye. Mostly used by older texters now"},{"c":"a","h":"TY","t":"thank you","n":"A quick thanks"},{"c":"a","h":"WBU","t":"what about you","n":"'And you?'"},{"c":"a","h":"WDYM","t":"what do you mean","n":"Asks for clarification, sometimes defensively"},{"c":"a","h":"WFH","t":"work from home","n":"Working remotely"},{"c":"a","h":"WSG","t":"what's good","n":"A greeting, 'hi, what's happening?'"},{"c":"a","h":"WTF","t":"what the fuck","n":"Disbelief or outrage. Vulgar"},{"c":"a","h":"WTH","t":"what the hell","n":"A milder WTF"},{"c":"a","h":"WYA","t":"where you at","n":"'Where are you?'"},{"c":"a","h":"WYD","t":"what (are) you doing","n":"'What are you up to?'"},{"c":"a","h":"WYLL","t":"what you look like","n":"Asking a stranger for a description or photo"},{"c":"a","h":"XOXO","t":"hugs and kisses","n":"A warm sign-off. Mostly used by older texters, or ironically"},{"c":"a","h":"YOLO","t":"you only live once","n":"An excuse for taking a risk. A 2010s catchphrase, now dated"},{"c":"a","h":"YW","t":"you're welcome","n":"A quick reply to thanks"},{"c":"e","h":"💀","t":"Skull. Death, danger","n":"'I'm dead', meaning 'that is hilarious'"},{"c":"e","h":"😭","t":"Loudly Crying Face. Intense sadness","n":"Laughing very hard, or overwhelmed by something cute or touching"},{"c":"e","h":"😂","t":"Face with Tears of Joy. Laughing until you cry","n":"Still laughing, but it marks the sender as older. Younger users switched to 💀 and 😭"},{"c":"e","h":"🙂","t":"Slightly Smiling Face. A friendly smile","n":"A forced or passive-aggressive smile"},{"c":"e","h":"🙃","t":"Upside-Down Face. Silliness","n":"Sarcasm, 'everything is going wrong and I'm smiling through it'"},{"c":"e","h":"😅","t":"Grinning Face with Sweat. Relief after a close call","n":"Awkwardness, nervous laughter, 'stressed but fine'"},{"c":"e","h":"🫠","t":"Melting Face. Melting in the heat","n":"Dying of embarrassment or dread"},{"c":"e","h":"🫡","t":"Saluting Face. A sign of respect","n":"'Yes, boss', usually mock-serious. Also respect for someone who is leaving"},{"c":"e","h":"🤡","t":"Clown Face. A circus clown","n":"Someone who made a fool of themselves, very often the sender"},{"c":"e","h":"🥺","t":"Pleading Face. Begging","n":"'That's so cute I can't cope', or acting shy"},{"c":"e","h":"😏","t":"Smirking Face. Smugness","n":"Flirting or innuendo"},{"c":"e","h":"🥵","t":"Hot Face. Overheated","n":"'That person is very attractive'"},{"c":"e","h":"🥶","t":"Cold Face. Freezing","n":"'That was cold', meaning ruthlessly cool"},{"c":"e","h":"😤","t":"Face with Steam From Nose. Triumph, pride","n":"Anger and frustration, fuming"},{"c":"e","h":"😩","t":"Weary Face. Exhaustion","n":"Dramatically overcome by how good or attractive something is"},{"c":"e","h":"🤓","t":"Nerd Face. A studious person","n":"Mocking a know-it-all, as in 'um, actually'"},{"c":"e","h":"🤠","t":"Cowboy Hat Face. A cheerful cowboy","n":"Cheerful on the outside, crying on the inside"},{"c":"e","h":"😇","t":"Smiling Face with Halo. An angel, innocence","n":"Playing innocent after doing something naughty"},{"c":"e","h":"😈","t":"Smiling Face with Horns. A devil","n":"Mischief, sometimes a naughty or sexual intent"},{"c":"e","h":"😬","t":"Grimacing Face. A grimace","n":"'Yikes', awkwardness, secondhand embarrassment"},{"c":"e","h":"🥲","t":"Smiling Face with Tear. Smiling through tears","n":"'I'm fine', when you clearly aren't"},{"c":"e","h":"🥹","t":"Face Holding Back Tears. Trying not to cry","n":"'That's so sweet', moved or proud"},{"c":"e","h":"😳","t":"Flushed Face. Blushing with embarrassment","n":"Caught off guard, or flustered by a crush"},{"c":"e","h":"🤨","t":"Face with Raised Eyebrow. Doubt","n":"'That's sus', 'excuse me?'"},{"c":"e","h":"😌","t":"Relieved Face. Relief","n":"Quiet smugness, feeling pleased with yourself"},{"c":"e","h":"😎","t":"Smiling Face with Sunglasses. Being cool","n":"Often ironic, being corny on purpose. Sincere use reads as older"},{"c":"e","h":"🤪","t":"Zany Face. Being silly","n":"A chaotic mood, 'I'm losing it'"},{"c":"e","h":"😗","t":"Kissing Face. A kiss","n":"A casual 'ooh' or 'sounds good', with no kiss meant"},{"c":"e","h":"🫥","t":"Dotted Line Face. Being invisible","n":"Feeling ignored, or wanting to disappear"},{"c":"e","h":"🫣","t":"Face with Peeking Eye. Peeking through fingers","n":"Too embarrassing to watch, but watching anyway"},{"c":"e","h":"🤭","t":"Face with Hand Over Mouth. A giggle","n":"'Oops, did I say that?' Sharing gossip"},{"c":"e","h":"🗿","t":"Moai. An Easter Island statue","n":"A deadpan, stone-faced reaction"},{"c":"e","h":"👻","t":"Ghost. A Halloween ghost","n":"'Ghosting', cutting off contact without a word. Also playfulness"},{"c":"e","h":"👍","t":"Thumbs Up. Approval, 'got it'","n":"Can read as curt, dismissive or passive-aggressive"},{"c":"e","h":"👌","t":"OK Hand. 'OK', 'perfect'","n":"Still 'perfect', but it has also been used as a hate symbol in some contexts"},{"c":"e","h":"🙏","t":"Folded Hands. Prayer, or please and thank you in Japan","n":"'Please', 'thank you', or hoping desperately. Not a high five"},{"c":"e","h":"👏","t":"Clapping Hands. Applause","n":"Put between every word, it is emphasis or a telling-off"},{"c":"e","h":"🤝","t":"Handshake. Agreement, a deal","n":"'These two have something in common', as in 'A 🤝 B'"},{"c":"e","h":"🤌","t":"Pinched Fingers. An Italian hand gesture for 'what do you want?'","n":"A chef's kiss, meaning 'perfect'. Also exasperation"},{"c":"e","h":"🤏","t":"Pinching Hand. A small amount","n":"A jab about someone's size"},{"c":"e","h":"👉👈","t":"Backhand Index Pointing Right and Left. Two pointing hands","n":"Shyness, nervously asking for something"},{"c":"e","h":"💅","t":"Nail Polish. A manicure","n":"Sass, being unbothered, showing off"},{"c":"e","h":"💁","t":"Person Tipping Hand. A helper at an information desk","n":"A sassy 'well, obviously'"},{"c":"e","h":"🧍","t":"Person Standing. Someone standing","n":"Standing there awkwardly with nothing to say"},{"c":"e","h":"🫶","t":"Heart Hands. Love","n":"Warm support between friends, softer than a red heart"},{"c":"e","h":"🤙","t":"Call Me Hand. 'Phone me'","n":"The 'shaka', a laid-back 'cool' or 'no worries'"},{"c":"e","h":"🫵","t":"Index Pointing at the Viewer. Pointing at you","n":"'You, specifically', calling the reader out"},{"c":"e","h":"✌️","t":"Victory Hand. Victory, peace","n":"'Peace out', meaning 'bye, I'm done here'"},{"c":"e","h":"🙌","t":"Raising Hands. Celebration, hooray","n":"Praise, 'yes!', 'thank goodness'"},{"c":"e","h":"🧎","t":"Person Kneeling. Someone on their knees","n":"Begging, or 'I bow down to this person'"},{"c":"e","h":"🏃","t":"Person Running. Exercise, being in a hurry","n":"'I'm leaving right now', running from an awkward situation"},{"c":"e","h":"🫦","t":"Biting Lip. A mouth biting its lower lip","n":"Flirting, or nervous tension"},{"c":"e","h":"👀","t":"Eyes. Looking at something","n":"'I'm watching this', 'that looks suspicious', 'tell me more'"},{"c":"e","h":"👁️👄👁️","t":"Eye, Mouth, Eye. Three separate body-part emoji","n":"Frozen in shock, having seen something you can't unsee"},{"c":"e","h":"🤰","t":"Pregnant Woman. Pregnancy","n":"An over-the-top reaction to someone attractive"},{"c":"e","h":"🧠","t":"Brain. The organ","n":"A clever move, as in 'big brain'"},{"c":"e","h":"❤️","t":"Red Heart. Love","n":"Still love, but it also softens a blunt reply, as in 'no ❤️'"},{"c":"e","h":"💔","t":"Broken Heart. Heartbreak","n":"Joking, exaggerated disappointment"},{"c":"e","h":"🖤","t":"Black Heart. Sorrow, a dark heart","n":"Dark humour, an edgy aesthetic, or mourning"},{"c":"e","h":"🤍","t":"White Heart. Pure love","n":"A clean, minimal aesthetic. Also sympathy after a loss"},{"c":"e","h":"💜","t":"Purple Heart. Love","n":"Affection. In K-pop fandoms, 'I purple you', a sign of support from BTS fans"},{"c":"e","h":"🥀","t":"Wilted Flower. A dying flower, sadness","n":"Ironic despair, usually paired with 💔"},{"c":"e","h":"✨","t":"Sparkles. Glitter, magic, something new and clean","n":"Sarcastic emphasis when wrapped around a word. Also the symbol for AI features in apps"},{"c":"e","h":"🔥","t":"Fire. Flames","n":"Excellent, impressive, attractive"},{"c":"e","h":"💯","t":"Hundred Points. A perfect score on a test","n":"'I agree completely', 'for real'"},{"c":"e","h":"🚩","t":"Triangular Flag. A marker flag, as on a golf course","n":"A 'red flag', a warning sign about a person"},{"c":"e","h":"🅿️","t":"P Button. A parking sign","n":"'Pushing P', living well and keeping it real. A 2022 trend, now dated"},{"c":"e","h":"💦","t":"Sweat Droplets. Sweat or splashing water","n":"Sexual innuendo"},{"c":"e","h":"🐐","t":"Goat. The animal","n":"GOAT, 'greatest of all time'"},{"c":"e","h":"🐍","t":"Snake. The animal","n":"A backstabber"},{"c":"e","h":"🐀","t":"Rat. The animal","n":"A snitch"},{"c":"e","h":"🐑","t":"Ewe. A sheep","n":"Someone who follows the crowd without thinking"},{"c":"e","h":"🐸☕","t":"Frog and Hot Beverage. A frog, a hot drink","n":"'But that's none of my business', a sly comment on someone else's affairs"},{"c":"e","h":"🦄","t":"Unicorn. A mythical creature","n":"Something extremely rare. In business, a startup worth a billion dollars"},{"c":"e","h":"🦍","t":"Gorilla. The animal","n":"Small investors acting as a crowd, from 'apes together strong'"},{"c":"e","h":"🐺","t":"Wolf. The animal","n":"Mocking someone who poses as a 'lone wolf' or 'sigma'"},{"c":"e","h":"🦅","t":"Eagle. The bird","n":"Jokey, over-the-top American patriotism"},{"c":"e","h":"🦋","t":"Butterfly. The insect","n":"A personal change or fresh start, a 'glow up'"},{"c":"e","h":"🙈","t":"See-No-Evil Monkey. One of the three wise monkeys","n":"'I can't look', shy or embarrassed"},{"c":"e","h":"🍆","t":"Eggplant. The vegetable","n":"Penis"},{"c":"e","h":"🍑","t":"Peach. The fruit","n":"Buttocks"},{"c":"e","h":"🍒","t":"Cherries. The fruit","n":"Breasts"},{"c":"e","h":"🌮","t":"Taco. The Mexican dish","n":"Vulva"},{"c":"e","h":"🌽","t":"Ear of Corn. The vegetable","n":"Stands in for 'porn' to get past content filters"},{"c":"e","h":"🍃","t":"Leaf Fluttering in Wind. Leaves in a breeze","n":"Cannabis"},{"c":"e","h":"🥦","t":"Broccoli. The vegetable","n":"Cannabis"},{"c":"e","h":"❄️","t":"Snowflake. Snow, winter","n":"Cocaine. Also 'snowflake', an insult for someone seen as easily offended"},{"c":"e","h":"🔌","t":"Electric Plug. A power plug","n":"A 'plug', someone who can get you things, sometimes drugs"},{"c":"e","h":"🍉","t":"Watermelon. The fruit","n":"Solidarity with Palestine"},{"c":"e","h":"🌹","t":"Rose. Romance","n":"Still romance, but in a profile it also signals democratic socialist politics"},{"c":"e","h":"☕","t":"Hot Beverage. Coffee or tea","n":"'Tea', meaning gossip"},{"c":"e","h":"🍵","t":"Teacup Without Handle. Green tea","n":"'Tea', meaning gossip, the same as ☕"},{"c":"e","h":"🍿","t":"Popcorn. A cinema snack","n":"Enjoying other people's drama from the sidelines"},{"c":"e","h":"🧂","t":"Salt. Table salt","n":"'Salty', meaning bitter about something"},{"c":"e","h":"🧢","t":"Billed Cap. A baseball cap","n":"'Cap', meaning a lie. 'No 🧢' means 'for real'"},{"c":"e","h":"👑","t":"Crown. Royalty","n":"Praise, as in 'king' or 'queen'"},{"c":"e","h":"💎","t":"Gem Stone. A jewel","n":"With 🙌 it means 'diamond hands', refusing to sell an investment"},{"c":"e","h":"🚀","t":"Rocket. A spacecraft","n":"A price or project taking off"},{"c":"e","h":"📈","t":"Chart Increasing. A rising graph","n":"'Stonks', things are going up. Often ironic"},{"c":"e","h":"💸","t":"Money with Wings. Flying banknotes","n":"Money leaving your account, usually after shopping"},{"c":"e","h":"🧾","t":"Receipt. Proof of purchase","n":"'Receipts', screenshots kept as evidence"},{"c":"e","h":"📠","t":"Fax Machine. An office fax","n":"A pun on 'facts', meaning 'that's true'"},{"c":"e","h":"🎤","t":"Microphone. Singing, karaoke","n":"A 'mic drop', nothing more to say after that"},{"c":"e","h":"🎯","t":"Bullseye. A dartboard","n":"'Spot on', 'you nailed it'"},{"c":"e","h":"⛽","t":"Fuel Pump. A petrol station","n":"'Gas', meaning excellent. Also hyping someone up"},{"c":"e","h":"🧊","t":"Ice. Ice cubes","n":"'Ice', meaning jewellery. Also emotional coldness"},{"c":"e","h":"⚰️","t":"Coffin. Death, a funeral","n":"Dead from laughing"},{"c":"e","h":"🪦","t":"Headstone. A grave","n":"Dead from laughing, added after 💀 for emphasis"},{"c":"e","h":"⏳","t":"Hourglass. Time running out","n":"A reaction to someone with an hourglass figure"},{"c":"e","h":"🗑️","t":"Wastebasket. A bin","n":"'Trash', meaning terrible"},{"c":"e","h":"🧹","t":"Broom. Sweeping the floor","n":"A 'sweep', winning every game in a series"},{"c":"e","h":"🎪","t":"Circus Tent. A circus","n":"'This whole situation is a circus.' Often with 🤡"},{"c":"e","h":"🎀","t":"Ribbon. A bow on a gift","n":"The sweet, girlish 'coquette' look"},{"c":"e","h":"🫧","t":"Bubbles. Soap bubbles","n":"The 'clean girl' look, freshness, a dreamy mood"},{"c":"e","h":"🪑","t":"Chair. A piece of furniture","n":"Stood in for laughter in a 2021 TikTok prank. Now dated"},{"c":"e","h":"🧌","t":"Troll. A fairy-tale creature","n":"An internet troll, someone posting to provoke"},{"c":"e","h":"🤖","t":"Robot. A toy robot","n":"A bot account, an AI, or a person replying like a machine"},{"c":"e","h":"🥄","t":"Spoon. Cutlery","n":"A 'spoon' of daily energy, a term used by people with chronic illness"},{"c":"e","h":"💊","t":"Pill. Medicine","n":"'-pilled', meaning won over to a way of thinking"}];
+const KIND={w:{badge:"Slang",sub:"Old word, new meaning",lit:"Original meaning"},n:{badge:"Slang",sub:"New word",lit:"Comes from"},a:{badge:"Acronym",sub:"",lit:"Stands for"},e:{badge:"Emoji",sub:"",lit:"Literal meaning"}};
+const FILTERS=[["all","All"],["slang","Slang"],["a","Acronyms"],["e","Emojis"]];
+const EX={"💀":["I waved back at someone who wasn't waving at me","💀💀 I'm gone"],"😭":["Look at this puppy in a raincoat","😭😭 I can't"],"🙂":["Can you cover my shift again this weekend?","Sure 🙂"],"👍":["I wrote you a long message about how I feel","👍"],"🧢":["I finished the whole project last night","🧢"],"🫡":["Can you send the file by five?","On it 🫡"],"🤡":["I texted my ex happy birthday","🤡 that's me"],"👀":["Guess who just walked in together","👀"],"💅":["She didn't even invite you","Didn't want to go anyway 💅"],"🫠":["Your mic was on the whole time","🫠"],"🚩":["He says all his exes are crazy","🚩🚩🚩"],"✨":["How's the job hunt going?","✨thriving✨"],"🔥":["New profile pic, what do you think?","🔥🔥🔥"],"🙏":["I can bring you soup later","You're the best 🙏"],"🐐":["She scored three goals again","🐐"],"😂":["Dad joke of the day incoming","😂😂"],
+"slay":["Do I look OK for the interview?","You slay, go get it"],"ate":["Did you see her presentation?","She ate that"],"cap":["I ran 10k this morning","That's cap"],"tea":["You won't believe what happened at lunch","Spill the tea"],"ghost":["How did the date go?","He ghosted me after two days"],"rizz":["He got her number in two minutes","The rizz is unreal"],"delulu":["I think the singer looked right at me","Bestie, you're delulu"],"mid":["How was the new film?","Honestly, mid"],"cooked":["The exam is tomorrow and I haven't started","You're cooked"],"bet":["Meet at 7?","Bet"],"no cap":["Was the food really that good?","Best ramen I've had, no cap"],"sus":["He said he was home but his car wasn't there","That's sus"],"salty":["Why isn't she talking to us?","Still salty about losing"],"fire":["Listen to this track","This is fire"],"aura":["He tripped in front of everyone","Minus 100 aura"],"glaze":["He's the greatest player ever, no debate","Stop glazing"],"unc":["What's a skibidi?","OK, unc"],"touch grass":["I've been arguing in the comments for six hours","Go touch grass"],"it's giving":["What do you think of the outfit?","It's giving 90s pop star"],"situationship":["So are you two dating?","It's a situationship"],"ick":["Why did you stop seeing him?","He clapped when the plane landed. Instant ick"],"brain rot":["I watched three hours of shorts","Pure brain rot"],"6-7 (six-seven)":["How tall is he?","SIX SEVENNN"],
+"NGL":["Do you like my haircut?","ngl I liked the old one more"],"IYKYK":["Why is everyone posting a spoon?","iykyk"],"IJBOL":["He tripped on stage and then bowed","ijbol"],"FR":["Mondays should be illegal","fr fr"],"IDK":["What time does it start?","idk, ask Mina"],"TBH":["How was my speech?","tbh a bit long"],"LOL":["I'll be ten minutes late lol","no worries lol"],"SMH":["He forgot his own birthday dinner","smh"]};
+const SENS=/vulgar|sex|penis|buttocks|breasts|vulva|cannabis|cocaine|porn|promiscuous|slept|backside|drugs/i;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const strip=s=>s.replace(/\uFE0F/g,"");
+const used={};
+const E=DATA.map((d,i)=>{
+  let id=d.c==="e"?"e-"+(i+1):d.c+"-"+d.h.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  if(!/^[a-z]-[a-z0-9-]*[a-z0-9]$/.test(id)||used[id])id=d.c+"-"+(i+1);
+  used[id]=1;
+  let title=d.h,lit=d.t;
+  if(d.c==="e"){const k=d.t.indexOf(". ");if(k>0){title=d.t.slice(0,k);lit=d.t.slice(k+2)}else{title=d.t;lit=""}}
+  const m=d.n.match(/^(.+?[.?!])\s+(.+)$/);
+  let head=m?m[1]:d.n,rest=m?m[2]:"";
+  head=head.replace(/\.$/,"");
+  const all=d.t+" "+d.n,flags=[];
+  if(/vulgar/i.test(all))flags.push(["Vulgar",1]);
+  if(/derogatory|insult|offensive|put-down/i.test(all))flags.push(["Can offend",1]);
+  if(SENS.test(d.n)&&!/vulgar/i.test(all))flags.push(["Sensitive",1]);
+  if(/dated|fading/i.test(all))flags.push(["Dated",0]);
+  if(/word of the year/i.test(all))flags.push(["Word of the year",0]);
+  const gloss=head.replace(/(^|[\s(])'|'(?=[\s,.)]|$)/g,"$1");
+  const asIn=d.n.match(/as in '([^']{4,60})'/);
+  const show=d.c==="e"?title:(d.c==="a"||!/^[a-z][a-z' -]/.test(d.h)?d.h:d.h[0].toUpperCase()+d.h.slice(1));
+  return {...d,id,idx:i,show,title,lit,head,rest,gloss,flags,ex:EX[d.h]||(asIn?[null,asIn[1]]:null),key:strip((d.h+" "+title+" "+d.t+" "+d.n).toLowerCase()),sens:flags.some(f=>f[1])};
+});
+const byId=Object.fromEntries(E.map(e=>[e.id,e]));
+const sortKey=e=>e.title.toLowerCase().replace(/^[^a-z0-9]+/,"");
+E.sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));
+
+/* related: entries that mention each other */
+const names=E.map(e=>({e,keys:e.c==="e"?[strip(e.h)]:e.h.toLowerCase().replace(/\(.*?\)/g,"").split(", ").map(s=>s.trim()).filter(s=>s.length>2).map(s=>e.c==="w"&&s.length<6?"'"+s+"'":s)}));
+function related(e){
+  const txt=strip((e.t+" "+e.n).toLowerCase()),mine=names.find(x=>x.e===e).keys,out=[];
+  for(const o of names){if(o.e===e)continue;
+    const otxt=strip((o.e.t+" "+o.e.n).toLowerCase());
+    const hit=(keys,text,emoji)=>keys.some(k=>emoji||k[0]==="'"?text.includes(k):new RegExp("(^|[^a-z])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-z]|$)").test(text));
+    if(hit(o.keys,txt,o.e.c==="e")||hit(mine,otxt,e.c==="e"))out.push(o.e);
+    if(out.length>=6)break}
+  if(out.length<3){const same=E.filter(x=>x.c===e.c).sort((a,b)=>a.idx-b.idx),i=same.indexOf(e);for(const d of [1,-1,2,-2]){const x=same[i+d];if(x&&x!==e&&!out.includes(x))out.push(x);if(out.length>=4)break}}
+  return out;
+}
+
+/* saved */
+let saved=[];try{saved=JSON.parse(localStorage.getItem("ggd-saved")||"[]").filter(id=>byId[id])}catch(_){}
+function persist(){try{localStorage.setItem("ggd-saved",JSON.stringify(saved))}catch(_){}}
+
+let state={q:"",cat:"all",desc:false,view:"dictionary",sel:null};
+function wordOfDay(){const pool=E.filter(e=>!e.sens&&e.ex&&e.ex[0]);const d=new Date(),n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5);return pool[(n*7+d.getFullYear())%pool.length]}
+function tile(e,tag){const t=e.c==="e"?e.h:e.c==="a"?e.h.replace(/, .*/,""):e.title[0].toUpperCase();const cls=e.c==="a"?(t.length>4?" sm":t.length>2?" md":""):"";return `<${tag||"span"} class="tile${cls}" aria-hidden="true">${esc(t)}</${tag||"span"}>`}
+function visible(){
+  const q=strip(state.q.trim().toLowerCase());
+  let r=E.filter(e=>state.cat==="all"||(state.cat==="slang"?(e.c==="w"||e.c==="n"):e.c===state.cat));
+  if(state.view==="saved")r=r.filter(e=>saved.includes(e.id));
+  if(state.desc)r=r.slice().reverse();
+  if(q){r=r.filter(e=>e.key.includes(q));const rank=e=>{const h=strip(e.h.toLowerCase()),t=e.title.toLowerCase();return h===q||t===q?0:h.startsWith(q)||t.startsWith(q)?1:h.includes(q)||t.includes(q)?2:3};r=r.map((e,i)=>[rank(e),i,e]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
+  return r;
+}
+const chev='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+function resetFilters(){
+  state.q=$("q").value="";
+  state.cat="all";
+}
+function syncUrl(){
+  const hash=state.view==="dictionary"?state.sel:state.view;
+  try{history.replaceState(null,"",location.pathname+location.search+(hash?"#"+hash:""))}catch(_){}
+}
+function renderList(first=false){
+  const r=visible();
+  if(first||!r.some(e=>e.id===state.sel)){
+    state.sel=r[0]?.id||null;
+    $("list").scrollTop=0;
+  }
+  syncUrl();
+  $("browseTitle").textContent=state.view==="saved"?"Saved":"Browse";
+  $("filters").innerHTML=FILTERS.map(([k,n])=>`<button type="button" class="pill" data-cat="${k}" aria-pressed="${state.cat===k}">${n}</button>`).join("");
+  $("sort").textContent=state.desc?"Z–A ↑":"A–Z ↓";
+  $("count").textContent=r.length+(r.length===1?" entry":" entries")+(state.q.trim()?" for \u201c"+state.q.trim()+"\u201d":"");
+  $("list").innerHTML=r.length?r.map(e=>`<li><button type="button" class="item" data-id="${e.id}" aria-current="${state.sel===e.id}">${tile(e)}<span class="txt"><b>${esc(e.show)}</b><span class="g">${esc(e.gloss)}</span></span>${chev}</button></li>`).join(""):`<li class="none">${state.view==="saved"&&!saved.length?"Nothing saved yet. Open an entry and press the bookmark in its top right corner.":"Nothing matches. Try a shorter search or another category."}</li>`;
+  $("savedCount").textContent=saved.length;
+  $("detail").hidden=!state.sel;
+  renderDetail();
+}
+function renderDetail(){
+  const e=byId[state.sel];if(!e){$("detail").innerHTML="";return}
+  const k=KIND[e.c],isSaved=saved.includes(e.id),rel=related(e);
+  const art=e.c==="e"?`<div class="art" aria-hidden="true">${esc(e.h)}</div>`:`<div class="art letters" aria-hidden="true">${esc(e.c==="a"?e.h.replace(/, .*/,"").slice(0,5):e.title.slice(0,2))}</div>`;
+  const speak="speechSynthesis" in window?`<button type="button" class="round" data-act="speak" aria-label="Hear it said aloud"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>`:"";
+  const ex=e.ex?`<div class="sec"><h3>Example conversation</h3><div class="chat">${e.ex[0]?`<div class="bub">${esc(e.ex[0])}</div>`:""}<div class="bub me">${esc(e.ex[1])}</div></div><p class="note">Written for illustration, not a real quote.</p></div>`:"";
+  $("detail").innerHTML=`<div class="banner"><div><span class="badge">${k.badge}${k.sub?" · "+k.sub:""}</span><div class="titleline"><h1>${esc(e.show)}</h1>${speak}</div></div>${art}
+    <button type="button" class="save" data-act="save" aria-pressed="${isSaved}" aria-label="${isSaved?"Remove from saved":"Save this entry"}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
+  <div class="body"><div class="kick">In chat</div><div class="mean${e.head.length>60?" long":""}">${esc(e.head)}</div>${e.rest?`<p class="desc">${esc(e.rest)}</p>`:""}
+    ${e.lit?`<dl class="lit"><dt>${k.lit}</dt><dd>${esc(e.lit)}</dd></dl>`:""}
+    ${e.flags.length?`<div class="flags">${e.flags.map(f=>`<span class="flag${f[1]?" w":""}">${f[0]}</span>`).join("")}</div>`:""}
+    ${ex}
+    <div class="sec rel"><b>Related</b>${rel.map(r=>`<button type="button" class="pill" data-id="${r.id}">${esc(r.c==="e"?r.h:r.show)}</button>`).join("")}</div>
+    <div class="acts">${scenes.some(s=>s[3].some(r=>r[3]===e.h))?'<button class="pill" data-act="practice">Try in chat →</button>':""}${tones.some(t=>t[0]===e.h)?'<button class="pill" data-act="tone">Compare tone →</button>':""}<button type="button" class="pill" data-act="random">Random entry</button><button type="button" class="pill" data-act="copy">Copy entry</button></div>
+  </div>`;
+}
+function select(id,scroll){
+  if(!Object.hasOwn(byId,id))return;
+  if(state.view!=="saved"||!saved.includes(id))state.view="dictionary";
+  if(!visible().some(e=>e.id===id))resetFilters();
+  state.sel=id;
+  render();
+  if(scroll&&matchMedia("(max-width:860px)").matches)$("detail").scrollIntoView({behavior:"smooth",block:"start"});
+  const cur=$("list").querySelector('[aria-current="true"]');if(cur&&!scroll)cur.scrollIntoView({block:"nearest"});
+}
+function render(){
+  if(state.view!=="lab")rushPause();
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-current",t.dataset.view===state.view?"page":"false"));
+  const two=state.view==="dictionary"||state.view==="saved";
+  $("panes").hidden=!two;$("searchbar").hidden=!two;$("quiz").hidden=state.view!=="quiz";$("decode").hidden=state.view!=="decode";
+  $("lab").hidden=state.view!=="lab";
+  if(state.view==="lab")renderLab();
+  if(two)renderList()
+  if(state.view==="quiz")renderQuiz();
+  if(state.view==="decode")renderDecode();
+  window.claude?.hot?.snapshot?.(()=>({...state,msg:$("msg").value}));
+}
+function go(view){
+  if(view!==state.view)resetFilters();
+  state.view=view;
+  render();
+  syncUrl();
+}
+
+/* Each reply has a scripted follow-up and an explanation of its tone. */
+const scenes=[
+  ["Group chat","Mia","I just said “you too” when the waiter told me to enjoy my meal.",[
+    ["I’m dead 💀","At least I made you laugh 😂","The skull turns “dead” into laughter. With close friends, it can make an awkward moment feel shared.","💀"],
+    ["You ate","Please tell me that’s a food pun","“Ate” usually praises a great performance. Here the restaurant setting makes it a double meaning.","ate"],
+    ["It’s fine 🙂","Why does that sound like you’re judging me?","A restrained smile can make reassurance feel forced. Try “I do that all the time” to sound warmer.","🙂"]]],
+  ["Weekend plans","Leo","Meet at the station at six?",[
+    ["Bet","Cool, see you there!","In a casual chat, “bet” confirms the plan in one word.","bet"],
+    ["LMK","Wait, are we meeting or should I confirm later?","“Let me know” puts the decision back on Leo. Add what you need to know, like which exit.","LMK"],
+    ["👀","Is that a yes?","Eyes show interest, but leave the plan open.","👀"]]],
+  ["First performance","Jo","I finally posted my first dance video. Thoughts?",[
+    ["You ate 🔥","Okay, posting part two!","“Ate” praises the performance. Fire adds enthusiasm.","ate"],
+    ["Kinda mid","Ouch. What would you change?","“Mid” dismisses the video as average. Specific feedback would be easier to act on.","mid"],
+    ["😭","Happy tears or should I take it down?","Crying can express laughter or strong feelings. A few words would make your reaction clearer.","😭"]]],
+  ["Family chat","Dad","I found your old school photo. Should I put it in the family album?",[
+    ["I’m crying 😭","Oh no, I won’t post it then.","You might mean it’s hilarious. Someone reading the emoji literally may think you’re upset.","😭"],
+    ["Go for it 👍","Great, I’ll add it.","The words make your permission clear and the thumbs-up reinforces it.","👍"],
+    ["IYKYK","What am I supposed to know?","“If you know, you know” hints at a shared joke. It leaves the question unanswered.","IYKYK"]]],
+  ["Team project","Sam","I finished the slides and fixed the charts.",[
+    ["👍","Did you like them or just see my message?","A quick acknowledgement can feel abrupt after someone has put in work.","👍"],
+    ["Thanks so much 🙏","Of course! Glad I could help.","The words anchor the folded hands as gratitude.","🙏"],
+    ["Slay","Haha, that good?","“Slay” celebrates a job well done. It fits a playful team chat.","slay"]]],
+  ["Concert tickets","Alex","I got us front row seats!",[
+    ["No cap?","Seriously! Sending the tickets now.","As a question, “no cap?” asks if something surprising is really true.","no cap"],
+    ["Great 🙃","Wait, did you want different seats?","An upside-down smile can turn praise into sarcasm.","🙃"],
+    ["🔥🔥🔥","I knew you’d be excited!","Repeated fire emojis turn approval into a cheer.","🔥"]]]
+];
+// These readings apply to the specific exchange shown, not to every reader.
+const tones=[
+  ["👍","Got it","A quick confirmation that the plan works.","That felt abrupt","A lone thumb can feel like a way to end the conversation.","Sounds good, see you then!"],
+  ["🙂","Friendly","The smile softens a short answer.","Are you annoyed?","The small smile can suggest someone is holding back frustration.","Yes, that works for me!"],
+  ["🙃","Making light of it","The flipped smile makes a change of plans feel less serious.","That’s inconvenient","It can reverse the positive wording and signal irritation.","I can make it, but earlier would be easier."],
+  ["😭","Actually upset","Tears can signal that a change is disappointing.","Overwhelmed","In a playful exchange, exaggerated tears can make the hassle feel funny.","That’s a bit late for me. Could we do six?"],
+  ["🙏","Thankful","Folded hands can thank someone for checking first.","Making a request","They can also read as a plea to stick to the new time.","Thanks for checking. Let’s stick to seven."],
+  ["👀","Curious","The eyes might invite the backstory behind the change.","Skeptical","They can hint that you suspect something is up.","Seven works. What happened?"]
+];
+let scene=0, reply=null, tone=0, mode="reply";
+function labLink(term){
+  const e=E.find(x=>x.h===term);
+  return e? `<button class="pill" data-id="${e.id}">Explore ${esc(term)} ↗</button>`:"";
+}
+function replyPanel(){
+  const [topic,name,msg,options]=scenes[scene], pick=options[reply];
+  return `<div class="stage"><div class="rowline"><strong>${topic}</strong><span>Chat ${chatCount}</span></div>
+    <div class="chat"><small>${name}</small><div class="bub">${msg}</div>
+    ${pick?`<div class="bub me">${pick[0]}</div><div class="bub">${pick[1]}</div>`:""}</div></div>
+    <h3>${pick?"Try another reply":"What would you send?"}</h3>
+    <div class="choices">${options.map(([label],i)=>`<button class="pill" data-reply="${i}" aria-pressed="${reply===i}">${label}</button>`).join("")}</div>
+    ${pick?`<div class="reading"><strong>How it landed</strong><p>${pick[2]}</p></div>`:""}
+    <div class="rowline">${pick?labLink(pick[3]):'<button class="pill" data-mode="tone">Tone studio</button>'}
+    <button class="cta" data-next>Next chat →</button></div>`;
+}
+// The six original chats remain available from dictionary entries.
+const variations=[
+ ["I waved at a guy who was waving at the person behind me.","I just thanked the self-checkout machine.","I called my teacher Mom. Twice.","I sent my selfie to the class group instead of you."],
+ ["Coffee after class?","Movie at mine at eight?","Study together tomorrow?","Want to split a pizza tonight?"],
+ ["I uploaded my first guitar cover. What do you think?","I tried animating a short film. How is it?","I just posted my new song. Thoughts?","I made a trailer for our class. Do you like it?"],
+ ["Found your baby photo in the bathrobe. Can I put it in the family album?","Can I add that old Halloween costume photo to the album?","Can I add your kindergarten haircut photo to the family album?","I found the photo of you sleeping in the laundry basket. Can I add it to the album?"],
+ ["I proofread the whole report and added the sources.","I fixed the broken links and updated the homepage.","I edited the video and synced all the subtitles.","I organized the notes and shared them with everyone."],
+ ["We got backstage passes!","They picked us to meet the band!","I got us tickets to the sold-out show!","We’re on the guest list!"]
+];
+variations.forEach((messages,i)=>messages.forEach(msg=>{
+  const [topic,name,,options]=scenes[i];
+  const replies=options.map(r=>r.slice());
+  if(i===0)replies[1]=["You ate","Oh yeah, absolutely nailed it 😂","Over-the-top praise after an awkward moment can sound like teasing.","ate"];
+  if(i===2)replies[2][2]="Tears alone leave it unclear whether you’re moved or laughing.";
+  if(i===2)replies[0][1]="You just made my day!";
+  if(i===5){replies[1][1]="Wait, are you not excited?";replies[0][1]="For real! I’ll send the details."}
+  scenes.push([topic,name,msg,replies]);
+}));
+const moreChats=[
+ ["Rumor mill","Kai",["Apparently we get Friday off.","I heard there’s free pizza today.","Apparently our teacher was in a band.","Someone said the library is getting a café."],[
+ ["That’s cap","I’ll find the announcement for you.","Calling something cap challenges whether it’s true. It can also sound like an accusation.","cap"],
+ ["Spill the tea","Okay, here’s what I heard…","You’re asking for the whole story, without saying whether you believe it.","tea"],
+ ["Source? 👀","Let me find the post.","The eyes add curiosity to a direct request for evidence.","👀"]]],
+ ["Game night","Rae",["We’re down three goals with a minute left.","Our best player just disconnected.","We have one life left and no supplies.","The other team has twice our points."],[
+ ["We’re cooked","Hey, don’t give up yet!","Cooked suggests the game is already lost. A teammate may hear it as defeatist.","cooked"],
+ ["We got this 🔥","Okay, one more push!","A short rallying cry and fire signal confidence.","🔥"],
+ ["LOL","Glad someone’s enjoying this.","A laugh might ease tension, but a frustrated teammate may feel dismissed.","LOL"]]],
+ ["Big news","Ari",["They chose my design!","I made the team!","My first article got published!","I got the internship!"],[
+ ["You’re the GOAT 🐐","Haha, you’re too kind.","The goat stands for greatest of all time. Here it’s playful praise.","🐐"],
+ ["Slay!","Thank you!!","A one-word cheer fits a celebration between friends.","slay"],
+ ["No cap?","I promise! Want to see the email?","Disbelief can express excitement, but it can also ask someone to prove their good news.","no cap"]]],
+ ["Late reply","Nico",["Sorry, I forgot to text back yesterday.","Sorry I missed your call.","Sorry, I totally lost track of time.","Sorry I couldn’t make it last night."],[
+ ["It’s okay 🙂","Are we good?","The restrained smile can make genuine forgiveness feel uncertain.","🙂"],
+ ["SMH","I know, I messed up.","Shaking your head signals disapproval. That may be stronger than you intended.","SMH"],
+ ["All good 😂","Phew, thanks for understanding.","A laugh can make a small mistake feel less serious.","😂"]]]
+];
+for(const [topic,name,lines,opts] of moreChats)for(const msg of lines)scenes.push([topic,name,msg,opts]);
+function mix(items,rand=Math.random){
+  const a=items.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+let chatDeck=[],chatCount=1;
+function nextScene(){
+  if(!chatDeck.length)chatDeck=mix(scenes.map((_,i)=>i).filter(i=>i!==scene));
+  const k=chatDeck.findIndex(i=>scenes[i][0]!==scenes[scene][0]);
+  scene=chatDeck.splice(k<0?0:k,1)[0];reply=null;chatCount++;
+}
+const modes={rush:"⚡ Rush",reply:"Try a reply",tone:"Tone studio",play:"Endless",pairs:"Match pairs",daily:"Daily 5"};
+const intros={
+  rush:"Spot the fake meaning. Shuffled terms and fresh pairings keep every round different.",
+  reply:"Pick a reply and see how it lands. Change your answer or shuffle into a new chat.",
+  tone:"Write a message and swap the emoji. Compare possible readings before you send it.",
+  play:"Build a streak. Miss a term and it joins your review deck.",
+  pairs:"Pick a term on the left, then its meaning on the right. Try to finish without a miss.",
+  daily:"Five questions for today. Your first answers count. A new set arrives at local midnight."
+};
+const signals=[
+ ["Quick agreement","A short thumbs-up can sound efficient or signal approval.","Conversation over?","On a personal topic, a single thumb may feel dismissive."],
+ ["Polite warmth","A small smile can soften a direct message.","Forced politeness","After a disagreement, it may read as barely concealed annoyance."],
+ ["Playful","The flipped smile can make an awkward moment feel funny.","Sarcastic","It may signal that you mean the opposite of what you wrote."],
+ ["Upset","Tears can suggest sadness or disappointment.","Overwhelmed","Friends might read exaggerated tears as laughter or affection."],
+ ["Gratitude","Folded hands can add a heartfelt thank-you.","A plea","After a request, they can make it feel more urgent."],
+ ["Curiosity","The eyes invite someone to say more.","Suspicion","They can imply that something feels off."],
+ ["Laughing together","A skull can exaggerate how funny something is.","Laughing at me?","After a mistake, it might feel like ridicule."],
+ ["Enthusiasm","Fire adds energy or signals strong approval.","Flirting","On a personal compliment, it can suggest attraction."],
+ ["Shared joke","Tears of joy signal laughter.","Dismissive","A serious comment might feel brushed aside."],
+ ["A little flair","Sparkles can make ordinary words celebratory.","Ironic emphasis","They can turn a complaint into a playful jab."],
+ ["Taking it in stride","A melting face can make embarrassment easier to admit.","Overloaded","Someone might read it as a sign that you need help."],
+ ["Understood","A salute can mean you’re ready to help.","Mock formality","With friends, the salute may suggest a sarcastic “yes, boss”."]
+];
+for(const icon of ["💀","🔥","😂","✨","🫠","🫡"])tones.push([icon]);
+let draft="Sure";
+function studioPanel(){
+  const icon=tones[tone][0],[a,x,b,y]=signals[tone];
+  return `<label class="field">Your message<input id="draft" maxlength="240" value="${esc(draft)}" placeholder="Write a reply"></label>
+  <div class="stage"><div class="chat"><div class="bub me" id="bubble">${esc(draft)} ${icon}</div></div></div>
+  <div class="choices emojis">${tones.map(([t],i)=>`<button class="pill" data-tone="${i}" aria-pressed="${tone===i}">${t}</button>`).join("")}</div>
+  <div class="pair"><div class="reading"><strong>${a}</strong><p>${x}</p></div><div class="reading"><strong>${b}</strong><p>${y}</p></div></div>
+  <div class="rowline">${labLink(icon)}<button class="pill" data-decode>Decode my message</button><button class="cta" data-copy>Copy message</button></div>
+  <p class="note">These examples describe the emoji. The words and your relationship matter too.</p>`;
+}
+const dayKey=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join("-")};
+const fresh=()=>({best:0,review:[],correct:0,tries:0,boards:0,day:"",answers:[]});
+let stats=fresh(),canSave=true;
+try{
+  const old=JSON.parse(localStorage.getItem("ggd-lab-v1"));
+  if(old&&Array.isArray(old.review)&&Array.isArray(old.answers))stats={...stats,...old,review:old.review.filter(id=>Object.hasOwn(byId,id))};
+}catch{canSave=false}
+function storeStats(){try{localStorage.setItem("ggd-lab-v1",JSON.stringify(stats))}catch{canSave=false}}
+const safe=E.filter(e=>!e.sens);
+const decks={all:"All terms",slang:"Slang",a:"Acronyms",e:"Emojis",chat:"Conversations",saved:"Saved",review:"Review"};
+let deck="all",queue=[],round=null,streak=0,board=null,dailyIndex=0;
+function pool(){
+  if(deck==="review"||deck==="saved")return E.filter(e=>(deck==="review"?stats.review:saved).includes(e.id));
+  return safe.filter(e=>deck==="all"||(deck==="slang"?["w","n"].includes(e.c):deck==="chat"?e.ex?.[0]:e.c===deck));
+}
+function deckPicker(){
+  return `<div class="rowline controls"><label>Deck <select id="deck">${Object.entries(decks).map(([id,label])=>`<option value="${id}" ${deck===id?"selected":""}>${label}${id==="review"?" ("+stats.review.length+")":id==="saved"?" ("+saved.length+")":""}</option>`).join("")}</select></label><small>${pool().length} terms</small></div>`;
+}
+function term(e){return e.c==="e"?e.h:e.show}
+function draw(){
+  const p=pool();
+  queue=queue.filter(e=>p.includes(e));
+  if(!queue.length){queue=mix(p);if(queue.length>1&&queue.at(-1)===round?.e)queue.unshift(queue.pop())}
+  return queue.pop();
+}
+function question(e,rand=Math.random,kind=""){
+  const type=kind||(e.ex?.[0]&&rand()<.55?"chat":rand()<.5?"reverse":"meaning");
+  const options=[e];
+  for(const o of mix(safe.filter(o=>o.c===e.c),rand)){
+    if(options.every(k=>k.gloss!==o.gloss&&term(k)!==term(o)))options.push(o);
+    if(options.length===4)break;
+  }
+  return {e,type,opts:mix(options,rand),pick:null};
+}
+function record(e,right){
+  stats.tries++;if(right)stats.correct++;
+  stats.review=stats.review.filter(id=>id!==e.id);
+  if(!right)stats.review.push(e.id);
+  storeStats();
+}
+let today=[];
+function ensureDay(){
+  const key=dayKey();
+  if(stats.day!==key){stats.day=key;stats.answers=[];dailyIndex=0;today=[];storeStats()}
+  if(today.length)return;
+  let seed=Number(key.split("-").reduce((a,b)=>a*100+Number(b),0));
+  const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+  const seen=new Set();
+  today=["chat","a","e","slang","all"].map((c,i)=>{
+    const list=safe.filter(e=>!seen.has(e.id)&&(c==="all"||e.c===c||c==="chat"&&e.ex?.[0]||c==="slang"&&["n","w"].includes(e.c)));
+    const e=list[Math.floor(rand()*list.length)];seen.add(e.id);
+    const q=question(e,rand,i===0?"chat":i%2?"reverse":"meaning");q.pick=stats.answers[i]||null;return q;
+  });
+  dailyIndex=Math.min(stats.answers.length,5);
+}
+function emptyDeck(){
+  return `<div class="stage"><h3>${deck==="review"?"Review complete":"No saved terms yet"}</h3><p>${deck==="review"?"Missed answers will appear here for another try.":"Use the bookmark on any dictionary entry to build your own deck."}</p><button class="cta" data-all>Play all terms →</button></div>`;
+}
+function playPanel(daily){
+  if(daily)ensureDay();
+  const header=daily?`<div class="rowline controls"><b>${stats.day}</b><span>${stats.answers.length} of 5 answered</span></div><div class="bar"><i style="width:${stats.answers.length*20}%"></i></div>`:deckPicker();
+  if(daily&&dailyIndex>=5)return header+`<h3>Today’s score · ${today.filter(q=>q.pick===q.e.id).length}/5</h3>
+    <div class="found">${today.map(q=>`<button data-id="${q.e.id}">${q.pick===q.e.id?"✓":"Review"} · <b>${esc(term(q.e))}</b> — ${esc(q.e.gloss)}</button>`).join("")}</div><div class="choices"><button class="cta" data-mode="play">Play endless →</button><button class="pill" data-review>Review misses</button></div>`;
+  if(!daily&&!round){const e=draw();if(!e)return header+emptyDeck();round=question(e,Math.random,deck==="chat"?"chat":"")}
+  const q=daily?today[dailyIndex]:round,{e,type,pick}=q,reverse=type==="reverse",right=pick===e.id;
+  return header+`<div class="stage">
+    <div class="rowline"><strong>${type==="chat"?"Read the conversation":reverse?"Which term fits?":"What does this mean?"}</strong><span>${daily?"Question "+(dailyIndex+1):"Streak "+streak+" · Best "+stats.best}</span></div>
+    ${type==="chat"?`<div class="chat"><div class="bub">${esc(e.ex[0])}</div><div class="bub me">${esc(e.ex[1])}</div></div><p>What does <b>${esc(term(e))}</b> mean here?</p>`:reverse?`<h3>${esc(e.gloss)}</h3>`:`<h2>${esc(term(e))}</h2>`}
+    </div><div class="opts ${reverse?"short":""}">${q.opts.map(o=>`<button data-answer="${o.id}" class="opt ${pick?o===e?"right":o.id===pick?"wrong":"":""}" ${pick?"disabled":""}>${esc(reverse?term(o):o.gloss)}</button>`).join("")}</div>
+    ${pick?`<div class="after"><b>${right?"Correct!":"Added to review."}</b> ${esc(term(e))} — ${esc(e.n)}</div><div class="rowline actions"><button class="pill" data-id="${e.id}">Open entry</button><button class="cta" data-advance>${daily&&dailyIndex===4?"See results":"Next"} →</button></div>`:""}`;
+}
+function pairsPanel(){
+  const header=deckPicker();
+  if(!board){
+    const left=[];
+    for(const e of mix(pool())){
+      if(left.every(o=>o.gloss!==e.gloss&&term(o)!==term(e)))left.push(e);
+      if(left.length===4)break;
+    }
+    if(!left.length)return header+emptyDeck();
+    if(left.length<2)return header+'<p>Matching needs at least two different terms.</p><button class="cta" data-all>Use all terms</button>';
+    board={left,right:mix(left),done:[],selected:null,moves:0,status:"Pick a term to begin."};
+  }
+  const {left,right,done,selected,moves,status}=board;
+  const col=(items,side)=>items.map(e=>`<button class="opt ${done.includes(e.id)?"right":""}" data-${side}="${e.id}" aria-pressed="${side==="left"&&selected===e.id}" ${done.includes(e.id)||side==="right"&&!selected?"disabled":""}>${done.includes(e.id)?"✓ ":""}${esc(side==="left"?term(e):e.gloss)}</button>`).join("");
+  return header+`<div class="rowline boardhead"><strong>${done.length}/${left.length} pairs · ${moves} moves</strong><small>${stats.boards} boards cleared</small></div>
+  <div class="match"><div>${col(left,"left")}</div><div>${col(right,"right")}</div></div>
+  <div class="rowline actions"><span role="status">${esc(status)}</span><button class="pill" data-board>${done.length===left.length?"Next board →":"Shuffle board"}</button></div>`;
+}
+// Each bag uses every eligible prompt once. Wrong guesses return in Review.
+const rushPool=safe.filter(e=>e.gloss.length<=90&&term(e).length<=26);
+let rush=null,clockId=null,flipId=null,bag=[],previousId="";
+function rushDraw(){
+  if(!bag.length){
+    bag=mix(rushPool);
+    if(bag.at(-1).id===previousId)bag.unshift(bag.pop());
+  }
+  const e=bag.pop();previousId=e.id;
+  const words=s=>s.toLowerCase().match(/[a-z]{4,}/g)||[];
+  const keys=new Set(words(e.gloss));
+  const others=rushPool.filter(o=>o.c===e.c&&o!==e&&term(o)!==term(e)&&o.gloss!==e.gloss&&!words(o.gloss).some(w=>keys.has(w)));
+  rush.entry=e;
+  rush.shown=Math.random()<.5||!others.length?e:others[Math.floor(Math.random()*others.length)];
+  rush.feedback=null;
+}
+function rushStart(timed){
+  stopRushTimers();
+  rush={timed,points:0,combo:0,top:0,hits:0,total:0,missed:[],remaining:30000,phase:"live"};
+  rushDraw();rushRun();
+}
+function stopRushTimers(){clearInterval(clockId);clearTimeout(flipId)}
+function rushRun(){
+  rush.phase="live";
+  rush.until=performance.now()+rush.remaining;
+  renderLab();
+  if(rush.timed)clockId=setInterval(rushTick,80);
+  if(rush.feedback!==null)flipId=setTimeout(rushNext,800);
+}
+function rushTick(){
+  if(rush?.phase!=="live"||!rush.timed)return;
+  rush.remaining=Math.max(0,rush.until-performance.now());
+  if(!rush.remaining){rushEnd();return}
+  if($("rushTime"))$("rushTime").textContent=Math.ceil(rush.remaining/1000)+"s";
+  if($("rushFill"))$("rushFill").style.width=Math.min(100,rush.remaining/300)+"%";
+}
+function rushPause(){
+  if(rush?.phase!=="live")return;
+  rushTick();if(rush.phase!=="live")return;
+  stopRushTimers();rush.phase="paused";
+  if(state.view==="lab"&&mode==="rush")renderLab();
+}
+function rushEnd(){
+  stopRushTimers();rush.phase="done";
+  const key=rush.timed?"rushBest":"zenBest";
+  stats[key]=Math.max(stats[key]||0,rush.points);storeStats();renderLab();
+}
+function rushNext(){
+  if(rush?.phase!=="live")return;
+  rushTick();if(rush.phase!=="live")return;
+  rushDraw();renderLab();
+}
+function rushGuess(real){
+  if(rush?.phase!=="live"||rush.feedback!==null)return;
+  rushTick();if(rush.phase!=="live")return;
+  const ok=real===(rush.entry===rush.shown);
+  rush.feedback=ok;rush.total++;
+  rush.combo=ok?rush.combo+1:0;rush.top=Math.max(rush.top,rush.combo);
+  if(ok){rush.hits++;rush.points+=10*Math.min(5,1+Math.floor((rush.combo-1)/3))}
+  else if(!rush.missed.includes(rush.entry))rush.missed.push(rush.entry);
+  record(rush.entry,ok);board=null;
+  if(rush.timed){
+    rush.until+=ok?1000:-3000;
+    rushTick();if(rush.phase!=="live")return;
+  }
+  renderLab();
+  flipId=setTimeout(rushNext,ok?500:1450);
+}
+function rushPanel(){
+  const r=rush;
+  const start='<div class="choices"><button class="cta" data-rush="timed">Start 30s round →</button><button class="pill" data-rush="zen">Untimed play</button></div>';
+  if(!r)return `<div class="arena"><div class="rowline"><b>REAL OR FAKE?</b><span>Best · ${stats.rushBest||0} pts</span></div>
+    <div class="duo"><span>💀</span><span>🔥</span><span>👀</span></div><h2>Trust your instincts.</h2>
+    <p>Does the meaning fit the term? Every three hits raises your multiplier, up to 5×.</p></div>
+    ${start}<p class="note">Correct +1 second · Miss −3 seconds · Press ← for Fake or → for Real. Space pauses play.</p>`;
+  if(r.phase==="done")return `<div class="arena"><div class="rowline"><b>ROUND COMPLETE</b><span>Best · ${stats[r.timed?"rushBest":"zenBest"]} pts</span></div>
+    <h2>${r.points} points</h2><p>${r.hits} of ${r.total} correct · Best streak ${r.top}</p></div>${start}
+    ${r.missed.length?'<h3>Worth another look</h3><div class="found">'+r.missed.map(e=>`<button data-id="${e.id}"><b>${esc(term(e))}</b> · ${esc(e.gloss)}</button>`).join("")+'</div>':""}`;
+  if(r.phase==="paused")return `<div class="stage"><h2>Paused</h2><p>${r.points} points · ${r.timed?Math.ceil(r.remaining/1000)+" seconds left":"Untimed"}</p>
+    <div class="choices"><button class="cta" data-rush="resume">Resume →</button><button class="pill" data-rush="end">Finish round</button></div></div>`;
+  const e=r.entry,answered=r.feedback!==null;
+  return `<div class="rowline boardhead"><strong>${r.points} pts · ${r.combo} streak · ${Math.min(5,1+Math.floor(r.combo/3))}×</strong><span id="rushTime">${r.timed?Math.ceil(r.remaining/1000)+"s":"Untimed"}</span><button class="pill" data-rush="pause">Pause</button></div>
+    ${r.timed?'<div class="bar"><i id="rushFill" style="transition:none;width:'+Math.min(100,r.remaining/300)+'%"></i></div>':""}
+    <div class="arena livecard"><small>${KIND[e.c].badge.toUpperCase()}</small><h2>${esc(term(e))}</h2><p>${esc(r.shown.gloss)}</p></div>
+    <div class="judge"><button data-rush="fake" ${answered?"disabled":""}>← Fake</button><button data-rush="real" ${answered?"disabled":""}>Real →</button></div>
+    <div class="verdict" role="status">${answered?`<strong style="color:var(--${r.feedback?"good":"bad"})">${r.feedback?"Correct!":"Missed!"}</strong> ${esc(term(e))} · ${esc(e.gloss)}`:"Does the meaning match?"}</div>
+    <button class="pill" data-rush="end">Finish round</button>`;
+}
+function rushAction(action){
+  if(action==="timed"||action==="zen")rushStart(action==="timed");
+  else if(action==="pause")rushPause();
+  else if(action==="resume")rushRun();
+  else if(action==="end")rushEnd();
+  else rushGuess(action==="real");
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)rushPause()});
+addEventListener("keydown",ev=>{
+  if(state.view!=="lab"||mode!=="rush"||!rush||ev.repeat||ev.metaKey||ev.ctrlKey||ev.altKey)return;
+  if(ev.code==="Space"&&["live","paused"].includes(rush.phase)&&document.activeElement.tagName!=="BUTTON"){
+    ev.preventDefault();rushAction(rush.phase==="live"?"pause":"resume");
+  }else if(rush.phase==="live"&&["ArrowLeft","ArrowRight"].includes(ev.key)){
+    ev.preventDefault();rushGuess(ev.key==="ArrowRight");
+  }
+});
+
+function renderLab(){
+  let panel=mode==="rush"?rushPanel():mode==="play"||mode==="daily"?playPanel(mode==="daily"):mode==="pairs"?pairsPanel():mode==="tone"?studioPanel():replyPanel();
+  $("lab").innerHTML=`<div class="labhead"><h2>Chat lab</h2><button class="pill" data-review>Review · ${stats.review.length}</button></div>
+  <div class="switch">${Object.entries(modes).map(([id,label])=>`<button data-mode="${id}" aria-pressed="${id===mode}">${label}</button>`).join("")}</div>
+  <p class="lead">${intros[mode]}</p>${panel}
+  <div class="labfoot">${stats.correct} correct out of ${stats.tries} attempts · ${canSave?"Progress saved in this browser":"Progress for this session only"}</div>`;
+}
+function setDeck(id){deck=id;round=null;queue=[];board=null}
+$("lab").addEventListener("input",ev=>{
+  if(ev.target.id==="draft"){draft=ev.target.value;$("bubble").textContent=draft+" "+tones[tone][0]}
+});
+$("lab").addEventListener("change",ev=>{
+  if(ev.target.id==="deck"){setDeck(ev.target.value);renderLab();$("deck").focus()}
+});
+$("lab").addEventListener("click",async ev=>{
+  const btn=ev.target.closest("button");if(!btn||btn.disabled)return;
+  const d=btn.dataset;
+  if(d.id){select(d.id,true);return}
+  if(d.rush){rushAction(d.rush);return}
+  if(d.mode==="rush"&&mode==="rush"&&rush?.phase==="live")return;
+  if(d.mode||"review" in d)rushPause();
+  if(d.mode)mode=d.mode;
+  if("all" in d)setDeck("all");
+  if("review" in d){mode="play";setDeck("review")}
+  if("next" in d)nextScene();
+  if("reply" in d)reply=+d.reply;
+  if("tone" in d)tone=+d.tone;
+  if("copy" in d){try{await navigator.clipboard.writeText($("bubble").textContent);btn.textContent="Copied"}catch{btn.textContent="Select text to copy"}return}
+  if("decode" in d){$("msg").value=$("bubble").textContent;go("decode");return}
+  if("board" in d)board=null;
+  if(d.left){board.selected=d.left;board.status="Choose the meaning of "+term(byId[d.left])+"."}
+  if(d.right&&board.selected){
+    const id=board.selected,ok=id===d.right;
+    board.moves++;record(byId[id],ok);
+    if(ok){
+      board.done.push(id);board.selected=null;board.status="Matched!";
+      if(board.done.length===board.left.length){board.status="Board cleared!";stats.boards++;storeStats()}
+    }else board.status="Try another meaning for "+term(byId[id])+".";
+  }
+  if(mode==="daily"&&stats.day!==dayKey()){ensureDay();renderLab();return}
+  if(d.answer){
+    const q=mode==="daily"?today[dailyIndex]:round;
+    if(!q||q.pick)return;
+    q.pick=d.answer;
+    const ok=q.pick===q.e.id;
+    if(mode==="daily")stats.answers.push(q.pick);
+    else{streak=ok?streak+1:0;stats.best=Math.max(streak,stats.best)}
+    record(q.e,ok);board=null;
+  }
+  if("advance" in d){if(mode==="daily")dailyIndex++;else round=null}
+  renderLab();
+  const target=d.mode?'[data-mode][aria-pressed=true]':d.answer?'[data-advance]':"advance" in d?'[data-answer]':d.left?'[data-right]:enabled':d.right?'[data-left]:enabled':"tone" in d?'[data-tone][aria-pressed=true]':"reply" in d?'[data-reply][aria-pressed=true]':'[data-reply]';
+  $("lab").querySelector(target)?.focus({preventScroll:true});
+});
+/* quiz */
+let quiz=null;
+function newQuiz(){const pool=E.filter(e=>!e.sens).sort(()=>Math.random()-.5).slice(0,8);quiz={qs:pool.map(e=>{const others=E.filter(o=>o.c===e.c&&o!==e&&!o.sens&&o.gloss!==e.gloss).sort(()=>Math.random()-.5).slice(0,3);return {e,opts:[e,...others].sort(()=>Math.random()-.5),pick:null}}),i:0,score:0}}
+function renderQuiz(){
+  if(!quiz)newQuiz();const el=$("quiz");
+  if(quiz.i>=quiz.qs.length){const s=quiz.score,n=quiz.qs.length;el.innerHTML=`<h2>Your result</h2><p class="score">${s}/${n}</p><p class="lead">${s===n?"Fluent. You could run the group chat.":s>=n*.6?"Solid. A few of these would still catch you out.":"The gap is real. Browse the dictionary and try again."}</p><div class="found">${quiz.qs.map(q=>`<button type="button" data-id="${q.e.id}"><b>${esc(q.e.c==="e"?q.e.h+" "+q.e.title:q.e.h)}</b> <small>${q.pick===q.e.id?"correct":"missed"}</small><br>${esc(q.e.gloss)}</button>`).join("")}</div><button type="button" class="cta" data-act="again">Play again</button>`;return}
+  const q=quiz.qs[quiz.i],e=q.e,done=q.pick!==null;
+  el.innerHTML=`<h2>Quiz</h2><p class="lead">Question ${quiz.i+1} of ${quiz.qs.length} · Score ${quiz.score}</p><div class="bar"><i style="width:${(quiz.i+(done?1:0))/quiz.qs.length*100}%"></i></div>
+  <div class="qhead">${tile(e)}<h3 style="font-size:1.5rem">What does ${esc(e.c==="e"?"this emoji":"\u201c"+e.h+"\u201d")} mean in chat?</h3></div>
+  <div class="opts">${q.opts.map(o=>`<button type="button" class="opt${done?(o===e?" right":o.id===q.pick?" wrong":""):""}" data-pick="${o.id}" ${done?"disabled":""}>${esc(o.gloss)}</button>`).join("")}</div>
+  ${done?`<div class="after"><b>${q.pick===e.id?"Correct.":"Not quite."}</b> ${esc(e.n)}${e.lit?` <span style="color:var(--muted)">${KIND[e.c].lit}: ${esc(e.lit)}</span>`:""}</div><button type="button" class="cta" data-act="next">${quiz.i+1===quiz.qs.length?"See result":"Next question"}</button>`:""}`;
+}
+
+/* decoder */
+const ALIAS=[];
+E.forEach(e=>{if(e.c==="e"){ALIAS.push({k:strip(e.h),e,emoji:1})}else{const base=e.h.replace(/\((.*?)\)/g,(m,x)=>", "+x);base.split(",").map(s=>s.trim()).filter(Boolean).forEach(k=>ALIAS.push({k:k.toLowerCase(),e,upper:/^(SO|W|L|OP)$/.test(k)?k:null}))}});
+ALIAS.sort((a,b)=>b.k.length-a.k.length);
+const SAMPLES=["ngl that fit is fire 💀","she ate and left no crumbs, no cap","idk he's giving red flag 🚩 tbh","omw, wyd after? lmk 🙏"];
+function decode(text){
+  const src=strip(text),low=src.toLowerCase(),isW=c=>c!==undefined&&/[a-z0-9]/i.test(c),parts=[],found=[];let i=0,buf="";
+  while(i<src.length){let m=null;
+    for(const a of ALIAS){if(!low.startsWith(a.k,i))continue;
+      if(!a.emoji){if(isW(src[i-1])||isW(src[i+a.k.length]))continue;if(a.upper&&src.substr(i,a.k.length)!==a.upper)continue}
+      m=a;break}
+    if(m){if(buf){parts.push(esc(buf));buf=""}const raw=src.substr(i,m.k.length);parts.push(`<button type="button" class="hit${m.e.c==="w"?" maybe":""}" data-id="${m.e.id}">${esc(raw)}</button>`);if(!found.includes(m.e))found.push(m.e);i+=m.k.length}
+    else{buf+=src[i];i++}}
+  if(buf)parts.push(esc(buf));return {html:parts.join(""),found};
+}
+function renderDecode(){
+  $("tries").innerHTML=SAMPLES.map((s,i)=>`<button type="button" class="pill" data-sample="${i}">Try: ${esc(s)}</button>`).join("");
+  const t=$("msg").value;if(!t.trim()){$("out").innerHTML="";$("found").innerHTML="";return}
+  const r=decode(t);$("out").innerHTML=r.html;
+  $("found").innerHTML=r.found.length?r.found.map(e=>`<button type="button" data-id="${e.id}"><b>${esc(e.c==="e"?e.h+" "+e.title:e.h)}</b> <small>${KIND[e.c].badge}${e.c==="w"?" · may also be meant literally":""}</small><br>${esc(e.n)}</button>`).join(""):`<p class="lead">No dictionary entries found in that message.</p>`;
+}
+
+/* events */
+document.querySelector(".tabs").addEventListener("click",ev=>{const b=ev.target.closest("[data-view]");if(b)go(b.dataset.view)});
+$("q").addEventListener("input",ev=>{state.q=ev.target.value;renderList(true)});
+$("q").addEventListener("keydown",ev=>{if(ev.key==="Enter"){const r=visible();if(r.length)select(state.sel,true)}});
+addEventListener("keydown",ev=>{if(ev.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!$("searchbar").hidden){ev.preventDefault();$("q").focus()}
+  if((ev.key==="ArrowDown"||ev.key==="ArrowUp")&&!$("panes").hidden&&document.activeElement.tagName!=="TEXTAREA"){const r=visible(),i=r.findIndex(e=>e.id===state.sel),n=r[i+(ev.key==="ArrowDown"?1:-1)];if(n){ev.preventDefault();select(n.id)}}});
+$("filters").addEventListener("click",ev=>{const b=ev.target.closest("[data-cat]");if(b){state.cat=b.dataset.cat;renderList(true)}});
+$("sort").addEventListener("click",()=>{state.desc=!state.desc;renderList()});
+$("list").addEventListener("click",ev=>{const b=ev.target.closest("[data-id]");if(b)select(b.dataset.id,true)});
+$("detail").addEventListener("click",ev=>{const r=ev.target.closest("[data-id]");if(r){select(r.dataset.id);return}
+  const b=ev.target.closest("[data-act]");if(!b)return;const e=byId[state.sel],a=b.dataset.act;
+  if(a==="practice"||a==="tone"){
+    if(a==="tone"){mode="tone";tone=tones.findIndex(t=>t[0]===e.h)}
+    else{mode="reply";reply=null;chatDeck=[];scene=scenes.findIndex(s=>s[3].some(r=>r[3]===e.h))}
+    go("lab");$("lab").scrollIntoView({block:"start"});return
+  }
+  if(a==="save"){saved=saved.includes(e.id)?saved.filter(x=>x!==e.id):[...saved,e.id];persist();if(deck==="saved")setDeck("saved");render()}
+  else if(a==="random"){select(E[Math.floor(Math.random()*E.length)].id)}
+  else if(a==="speak"){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(e.c==="e"?e.title:e.h.replace(/\(.*?\)/g,"")))}catch(_){}}
+  else if(a==="copy"){const txt=`${e.c==="e"?e.h+" "+e.title:e.h}\nIn chat: ${e.n}${e.lit?`\n${KIND[e.c].lit}: ${e.lit}`:""}`;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>b.textContent="Copied",()=>b.textContent="Copy failed")}
+});
+$("quiz").addEventListener("click",ev=>{const p=ev.target.closest("[data-pick]"),a=ev.target.closest("[data-act]"),o=ev.target.closest("[data-id]");
+  if(p&&quiz){const q=quiz.qs[quiz.i];if(q.pick===null){q.pick=p.dataset.pick;if(q.pick===q.e.id)quiz.score++;record(q.e,q.pick===q.e.id);board=null;renderQuiz()}}
+  else if(a&&a.dataset.act==="next"){quiz.i++;renderQuiz()}else if(a&&a.dataset.act==="again"){newQuiz();renderQuiz()}else if(o){select(o.dataset.id,true)}});
+$("msg").addEventListener("input",renderDecode);
+$("decode").addEventListener("click",ev=>{const s=ev.target.closest("[data-sample]"),o=ev.target.closest("[data-id]");if(s){$("msg").value=SAMPLES[+s.dataset.sample];renderDecode()}else if(o){select(o.dataset.id,true)}});
+addEventListener("hashchange",()=>route());
+addEventListener("claude:export",ev=>ev.detail.setRows("#list",visible().map(e=>({Entry:e.c==="e"?e.h+" "+e.title:e.h,Type:KIND[e.c].badge,"In chat":e.n,[KIND[e.c].lit]:e.lit}))));
+function route(){const h=location.hash.slice(1);if(Object.hasOwn(byId,h)){select(h);return}else if(["saved","quiz","decode","lab"].includes(h))state.view=h;else if(!h)state.view="dictionary";render()}
+function start(s){if(s&&typeof s==="object"&&s.view){state={q:s.q||"",cat:s.cat||"all",desc:!!s.desc,view:s.view,sel:byId[s.sel]?s.sel:null};$("q").value=state.q;if(s.msg)$("msg").value=s.msg}
+  if(!state.sel)state.sel=wordOfDay().id;route()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
